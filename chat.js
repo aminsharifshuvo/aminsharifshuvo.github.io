@@ -7,9 +7,9 @@
 
   var BASE = 'aminsharifshuvo-website/v1/';
   var BROKERS = [
+    'wss://broker.hivemq.com:8884/mqtt',
     'wss://broker.emqx.io:8084/mqtt',
-    'wss://test.mosquitto.org:8081/mqtt',
-    'wss://broker.hivemq.com:8884/mqtt'
+    'wss://test.mosquitto.org:8081/mqtt'
   ];
   var CDN = [
     'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js',
@@ -126,6 +126,12 @@
 
   /* ---------- MQTT connection with broker fallback ---------- */
   var client = null, connected = false, brokerIdx = 0, connectTimer = null;
+  var generation = 0;        // ignores events from replaced clients
+  var failures = 0;          // counted failures on current broker
+  var lastFailureAt = 0;
+  var everConnected = false; // for friendly first-join vs reconnect messages
+  var connectedThisBroker = false;
+  var switching = false;
   var statusEl = $('chat-status');
   function setStatus(text, on) {
     statusEl.innerHTML = '';
@@ -136,7 +142,9 @@
     statusEl.appendChild(document.createTextNode(' ' + text));
   }
   function pub(topic, obj) {
-    if (client && connected) client.publish(BASE + topic, JSON.stringify(obj), { qos: 0 });
+    if (client && connected) {
+      try { client.publish(BASE + topic, JSON.stringify(obj), { qos: 0 }); } catch (e) {}
+    }
   }
 
   function loadMqtt(i) {
@@ -153,42 +161,107 @@
     document.head.appendChild(s);
   }
 
+  function subscribeAll(c) {
+    var topics = [BASE + 'group/msg', BASE + 'group/presence', BASE + 'group/typing', BASE + 'group/ping',
+      BASE + 'stranger/lobby', BASE + 'stranger/inbox/' + myId];
+    if (typeof stranger !== 'undefined' && stranger.room) {
+      topics.push(BASE + 'stranger/room/' + stranger.room + '/msg',
+        BASE + 'stranger/room/' + stranger.room + '/typing',
+        BASE + 'stranger/room/' + stranger.room + '/presence',
+        BASE + 'stranger/room/' + stranger.room + '/bye');
+    }
+    try { c.subscribe(topics, { qos: 0 }); } catch (e) {}
+  }
+
+  function switchBroker(reason) {
+    if (switching) return;
+    switching = true;
+    generation++; // stale client events are ignored from here on
+    connected = false;
+    clearTimeout(connectTimer);
+    var old = client; client = null;
+    if (old) { try { old.end(true); } catch (e) {} }
+    brokerIdx = (brokerIdx + 1) % BROKERS.length;
+    failures = 0; connectedThisBroker = false;
+    setStatus('Chat relay busy — switching relay (' + (brokerIdx + 1) + ' of ' + BROKERS.length + ')…', false);
+    setTimeout(function () { switching = false; connect(); }, 900);
+  }
+
+  function noteFailure(gen, what) {
+    if (gen !== generation || switching) return;
+    connected = false;
+    var now = Date.now();
+    if (now - lastFailureAt > 1800) { failures++; lastFailureAt = now; }
+    var limit = connectedThisBroker ? 4 : 2;
+    if (failures >= limit) { switchBroker(what); return; }
+    setStatus('Connection lost — reconnecting… (try ' + failures + ' of ' + limit + ')', false);
+  }
+
   function connect() {
-    if (!window.mqtt) return;
+    if (!window.mqtt || switching) return;
+    var gen = ++generation;
     var url = BROKERS[brokerIdx];
-    setStatus('Connecting to chat relay…', false);
-    client = window.mqtt.connect(url, {
-      clientId: 'ass-web-' + myId + '-' + rand(4),
-      clean: true, connectTimeout: 8000, reconnectPeriod: 4000, keepalive: 30
+    failures = 0; connectedThisBroker = false;
+    setStatus('Connecting to chat relay ' + (brokerIdx + 1) + ' of ' + BROKERS.length + '…', false);
+    var c = window.mqtt.connect(url, {
+      // Unique clientId per attempt: a reused ID on a public broker gets
+      // kicked whenever another tab/session connects with the same ID.
+      clientId: 'ass-web-' + myId + '-' + Date.now().toString(36) + rand(6),
+      clean: true,              // clean session, no stale state
+      keepalive: 25,            // ping every 25s so idle sockets stay alive
+      reconnectPeriod: 3000,    // auto-reconnect every 3s on this broker
+      connectTimeout: 10000,
+      protocolVersion: 4,       // MQTT 3.1.1 — widest public-broker support
+      resubscribe: true,
+      queueQoSZero: false
     });
+    client = c;
+
     clearTimeout(connectTimer);
     connectTimer = setTimeout(function () {
-      if (!connected && brokerIdx < BROKERS.length - 1) {
-        brokerIdx++;
-        try { client.end(true); } catch (e) {}
-        connect();
-      } else if (!connected) {
-        setStatus('Could not reach the chat relay. Please refresh or try later.', false);
-        system(groupLog, 'Connection failed. The free chat relay may be busy — please refresh in a minute.');
-      }
-    }, 9000);
+      if (gen === generation && !connected) switchBroker('timeout');
+    }, 12000);
 
-    client.on('connect', function () {
-      connected = true;
+    c.on('connect', function () {
+      if (gen !== generation) return;
+      var first = !everConnected;
+      connected = true; everConnected = true; connectedThisBroker = true;
+      failures = 0;
       clearTimeout(connectTimer);
       setStatus('Connected — be kind, share nothing personal.', true);
-      client.subscribe([BASE + 'group/msg', BASE + 'group/presence', BASE + 'group/typing', BASE + 'group/ping',
-        BASE + 'stranger/lobby', BASE + 'stranger/inbox/' + myId]);
+      subscribeAll(c);
       announcePresence();
       pub('group/ping', { from: myId });
-      system(groupLog, 'Assalamu alaikum! You joined the community group chat as ' + nick + '.');
-      if (stranger.state === 'waiting') announceWaiting();
+      if (first) {
+        system(groupLog, 'Assalamu alaikum! You joined the community group chat as ' + nick + '.');
+      } else {
+        system(groupLog, 'Reconnected to the chat relay.');
+      }
+      if (typeof stranger !== 'undefined' && stranger.state === 'waiting') announceWaiting();
     });
-    client.on('reconnect', function () { setStatus('Reconnecting…', false); });
-    client.on('offline', function () { connected = false; setStatus('Offline — trying to reconnect…', false); });
-    client.on('error', function () { /* handled by timeout / reconnect */ });
-    client.on('message', onMessage);
+    c.on('reconnect', function () {
+      if (gen !== generation) return;
+      setStatus('Reconnecting to chat relay…', false);
+    });
+    c.on('offline', function () { noteFailure(gen, 'offline'); });
+    c.on('close', function () { if (!connected) noteFailure(gen, 'close'); else { connected = false; setStatus('Connection lost — reconnecting…', false); } });
+    c.on('error', function () { noteFailure(gen, 'error'); });
+    c.on('message', function (topic, payload) {
+      if (gen === generation) onMessage(topic, payload);
+    });
   }
+
+  window.addEventListener('online', function () {
+    if (!connected && !switching) {
+      setStatus('Back online — reconnecting…', false);
+      if (client && client.reconnect) { try { client.reconnect(); } catch (e) {} }
+      else connect();
+    }
+  });
+  window.addEventListener('offline', function () {
+    connected = false;
+    setStatus('You are offline — chat will reconnect when internet returns.', false);
+  });
 
   function onMessage(topic, payload) {
     var msg;

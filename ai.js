@@ -67,6 +67,9 @@ function assistantReply(input) {
   if (has('tasbih', 'adhkar', 'dhikr', 'qibla', 'hijri', 'ramadan', 'zakat', 'quiz', 'baby name', 'name meaning', 'dua')) {
     return 'Islamic Tools page: islamic.html — tasbih counter, morning/evening adhkar, Qibla compass, Hijri calendar, Ramadan countdown, zakat calculator, Islamic quiz, baby name meanings and duas with references.';
   }
+  if (has('pet', 'bird', 'pakhi', 'budgie', 'cockatiel', 'lovebird', 'finch', 'pigeon', 'kobutor', 'quail', 'murgi', 'chicken', 'duck', 'rabbit', 'khorgosh', 'aquarium', 'fish', 'mach', 'goat', 'chagol', 'cat', 'biral', 'egg hatch', 'incubation')) {
+    return 'Pets & Birds guide: pets.html — Bangladesh birds and halal pets with full food charts, diseases, egg incubation calculator, symptom checker, food safety search and a Pet AI Assistant.';
+  }
   if (has('result', 'emergency', '999', 'blood', 'train', 'bus ticket', 'nid', 'passport', 'licence', 'license', 'gold price', 'dollar', 'cgpa', 'gsm', 'yarn', 'textile calculator', 'poll', 'guestbook', 'dictionary', 'scholarship', 'admission')) {
     return 'Bangladesh Services & Student Zone: services.html — SSC/HSC results, emergency numbers, blood donors, tickets, NID/passport, textile & CGPA calculators, poll, guestbook, quote cards and dictionary.';
   }
