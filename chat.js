@@ -1,15 +1,31 @@
 /* Amin Sharif Shuvo — community group chat + 1-to-1 stranger chat.
-   Free implementation over a public MQTT broker (WebSocket). No account, no paid backend.
-   HONEST NOTE: public broker = messages are NOT private or end-to-end encrypted.
-   Topics are namespaced under aminsharifshuvo-website/v1/. Text only. */
+   Dual free transport, no account, no paid backend:
+   1) Nostr public relays (wss on port 443 — most reliable through firewalls),
+      ephemeral kind 27401 events tagged aminsharifshuvo-chat-v1.
+   2) Public MQTT brokers over secure WebSocket as fallback.
+   Every message is published to BOTH transports with the same id and
+   de-duplicated on receipt, so visitors connect whichever relay works.
+   HONEST NOTE: public relays = messages are NOT private or encrypted. Text only. */
 (function () {
   'use strict';
 
   var BASE = 'aminsharifshuvo-website/v1/';
   var BROKERS = [
-    'wss://broker.hivemq.com:8884/mqtt',
+    'wss://mqtt.eclipseprojects.io:443/mqtt',
+    'wss://broker.connectmq.com:8084/mqtt',
     'wss://broker.emqx.io:8084/mqtt',
-    'wss://test.mosquitto.org:8081/mqtt'
+    'wss://broker.hivemq.com:8884/mqtt',
+    'wss://test.mosquitto.org:8081/'
+  ];
+  var NOSTR_RELAYS = [
+    'wss://nos.lol',
+    'wss://relay.damus.io',
+    'wss://relay.primal.net',
+    'wss://relay.nostr.band'
+  ];
+  var NOSTR_CDN = [
+    'https://unpkg.com/nostr-tools@2.7.2/lib/nostr.bundle.js',
+    'https://cdn.jsdelivr.net/npm/nostr-tools@2.7.2/lib/nostr.bundle.js'
   ];
   var CDN = [
     'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js',
@@ -125,7 +141,10 @@
   }
 
   /* ---------- MQTT connection with broker fallback ---------- */
-  var client = null, connected = false, brokerIdx = 0, connectTimer = null;
+  var client = null, mqttConnected = false, brokerIdx = 0, connectTimer = null;
+  var nostrRelays = {}, nostrKey = null, nostrPub = null;
+  function nostrCount() { return Object.keys(nostrRelays).filter(function (u) { return nostrRelays[u].open; }).length; }
+  function isConnected() { return mqttConnected || nostrCount() > 0; }
   var generation = 0;        // ignores events from replaced clients
   var failures = 0;          // counted failures on current broker
   var lastFailureAt = 0;
@@ -141,10 +160,99 @@
     statusEl.appendChild(dot);
     statusEl.appendChild(document.createTextNode(' ' + text));
   }
+  var seenIds = {};
   function pub(topic, obj) {
-    if (client && connected) {
+    obj._mid = myId + '-' + Date.now().toString(36) + rand(8);
+    seenIds[obj._mid] = Date.now();
+    if (client && mqttConnected) {
       try { client.publish(BASE + topic, JSON.stringify(obj), { qos: 0 }); } catch (e) {}
     }
+    nostrPublish(topic, obj);
+  }
+  function isDup(msg) {
+    if (!msg || !msg._mid) return false;
+    if (seenIds[msg._mid]) return true;
+    seenIds[msg._mid] = Date.now();
+    var keys = Object.keys(seenIds);
+    if (keys.length > 500) keys.slice(0, 250).forEach(function (k) { delete seenIds[k]; });
+    return false;
+  }
+
+  /* ---------- Nostr transport (primary, port 443) ---------- */
+  function refreshStatus() {
+    var n = nostrCount();
+    if (n > 0 || mqttConnected) {
+      setStatus('Connected — be kind, share nothing personal.', true);
+    }
+  }
+  function nostrPublish(topic, obj) {
+    if (!window.NostrTools || !nostrKey || nostrCount() === 0) return;
+    try {
+      var ev = window.NostrTools.finalizeEvent({
+        kind: 27401,
+        created_at: Math.floor(Date.now() / 1000),
+        tags: [['t', 'aminsharifshuvo-chat-v1'], ['channel', topic]],
+        content: JSON.stringify({ topic: topic, msg: obj })
+      }, nostrKey);
+      var frame = JSON.stringify(['EVENT', ev]);
+      Object.keys(nostrRelays).forEach(function (u) {
+        var r = nostrRelays[u];
+        if (r.open && r.ws.readyState === 1) { try { r.ws.send(frame); } catch (e) {} }
+      });
+    } catch (e) {}
+  }
+  function nostrConnect(url) {
+    var r = nostrRelays[url] || (nostrRelays[url] = { open: false, ws: null, tries: 0 });
+    var ws;
+    try { ws = new WebSocket(url); } catch (e) { return; }
+    r.ws = ws;
+    ws.onopen = function () {
+      r.open = true; r.tries = 0;
+      var first = !everConnected;
+      everConnected = true;
+      try {
+        ws.send(JSON.stringify(['REQ', 'ass-chat', {
+          kinds: [27401], '#t': ['aminsharifshuvo-chat-v1'],
+          since: Math.floor(Date.now() / 1000) - 120
+        }]));
+      } catch (e) {}
+      refreshStatus();
+      announcePresence();
+      pub('group/ping', { from: myId });
+      if (first) system(groupLog, 'Assalamu alaikum! You joined the community group chat as ' + nick + '.');
+      if (typeof stranger !== 'undefined' && stranger.state === 'waiting') announceWaiting();
+    };
+    ws.onmessage = function (e) {
+      var data;
+      try { data = JSON.parse(e.data); } catch (err) { return; }
+      if (!Array.isArray(data) || data[0] !== 'EVENT' || !data[2]) return;
+      var payload;
+      try { payload = JSON.parse(data[2].content); } catch (err) { return; }
+      if (!payload || !payload.topic || !payload.msg) return;
+      handleTopic(payload.topic, payload.msg);
+    };
+    ws.onclose = ws.onerror = function () {
+      if (r.open) { r.open = false; }
+      if (!isConnected()) setStatus('Connection lost — reconnecting…', false);
+      r.tries++;
+      setTimeout(function () { nostrConnect(url); }, Math.min(30000, 3000 * r.tries));
+    };
+  }
+  function loadNostr(i) {
+    if (window.NostrTools) return startNostr();
+    if (i >= NOSTR_CDN.length) return; // MQTT fallback still runs
+    var s = document.createElement('script');
+    s.src = NOSTR_CDN[i];
+    s.onload = function () { startNostr(); };
+    s.onerror = function () { loadNostr(i + 1); };
+    document.head.appendChild(s);
+  }
+  function startNostr() {
+    try {
+      nostrKey = window.NostrTools.generateSecretKey();
+      nostrPub = window.NostrTools.getPublicKey(nostrKey);
+    } catch (e) { return; }
+    NOSTR_RELAYS.forEach(nostrConnect);
   }
 
   function loadMqtt(i) {
@@ -177,24 +285,24 @@
     if (switching) return;
     switching = true;
     generation++; // stale client events are ignored from here on
-    connected = false;
+    mqttConnected = false;
     clearTimeout(connectTimer);
     var old = client; client = null;
     if (old) { try { old.end(true); } catch (e) {} }
     brokerIdx = (brokerIdx + 1) % BROKERS.length;
     failures = 0; connectedThisBroker = false;
-    setStatus('Chat relay busy — switching relay (' + (brokerIdx + 1) + ' of ' + BROKERS.length + ')…', false);
+    if (!isConnected()) setStatus('Chat relay busy — switching relay (' + (brokerIdx + 1) + ' of ' + BROKERS.length + ')…', false);
     setTimeout(function () { switching = false; connect(); }, 900);
   }
 
   function noteFailure(gen, what) {
     if (gen !== generation || switching) return;
-    connected = false;
+    mqttConnected = false;
     var now = Date.now();
     if (now - lastFailureAt > 1800) { failures++; lastFailureAt = now; }
     var limit = connectedThisBroker ? 4 : 2;
     if (failures >= limit) { switchBroker(what); return; }
-    setStatus('Connection lost — reconnecting… (try ' + failures + ' of ' + limit + ')', false);
+    if (!isConnected()) setStatus('Connection lost — reconnecting… (try ' + failures + ' of ' + limit + ')', false);
   }
 
   function connect() {
@@ -202,7 +310,7 @@
     var gen = ++generation;
     var url = BROKERS[brokerIdx];
     failures = 0; connectedThisBroker = false;
-    setStatus('Connecting to chat relay ' + (brokerIdx + 1) + ' of ' + BROKERS.length + '…', false);
+    if (!isConnected()) setStatus('Connecting to chat relay…', false);
     var c = window.mqtt.connect(url, {
       // Unique clientId per attempt: a reused ID on a public broker gets
       // kicked whenever another tab/session connects with the same ID.
@@ -219,16 +327,16 @@
 
     clearTimeout(connectTimer);
     connectTimer = setTimeout(function () {
-      if (gen === generation && !connected) switchBroker('timeout');
+      if (gen === generation && !mqttConnected) switchBroker('timeout');
     }, 12000);
 
     c.on('connect', function () {
       if (gen !== generation) return;
       var first = !everConnected;
-      connected = true; everConnected = true; connectedThisBroker = true;
+      mqttConnected = true; everConnected = true; connectedThisBroker = true;
       failures = 0;
       clearTimeout(connectTimer);
-      setStatus('Connected — be kind, share nothing personal.', true);
+      refreshStatus();
       subscribeAll(c);
       announcePresence();
       pub('group/ping', { from: myId });
@@ -244,7 +352,7 @@
       setStatus('Reconnecting to chat relay…', false);
     });
     c.on('offline', function () { noteFailure(gen, 'offline'); });
-    c.on('close', function () { if (!connected) noteFailure(gen, 'close'); else { connected = false; setStatus('Connection lost — reconnecting…', false); } });
+    c.on('close', function () { if (!mqttConnected) noteFailure(gen, 'close'); else { mqttConnected = false; setStatus('Connection lost — reconnecting…', false); } });
     c.on('error', function () { noteFailure(gen, 'error'); });
     c.on('message', function (topic, payload) {
       if (gen === generation) onMessage(topic, payload);
@@ -252,22 +360,25 @@
   }
 
   window.addEventListener('online', function () {
-    if (!connected && !switching) {
+    if (!isConnected() && !switching) {
       setStatus('Back online — reconnecting…', false);
       if (client && client.reconnect) { try { client.reconnect(); } catch (e) {} }
       else connect();
     }
   });
   window.addEventListener('offline', function () {
-    connected = false;
+    mqttConnected = false;
     setStatus('You are offline — chat will reconnect when internet returns.', false);
   });
 
   function onMessage(topic, payload) {
     var msg;
     try { msg = JSON.parse(payload.toString()); } catch (e) { return; }
+    handleTopic(topic.slice(BASE.length), msg);
+  }
+  function handleTopic(t, msg) {
     if (!msg || typeof msg !== 'object') return;
-    var t = topic.slice(BASE.length);
+    if (isDup(msg)) return;
 
     if (t === 'group/msg') {
       if (blocked.indexOf(msg.from) >= 0) return;
@@ -329,7 +440,7 @@
     e.preventDefault();
     var input = $('group-input'), text = clean(input.value.trim());
     if (!text) return;
-    if (!connected) { system(groupLog, 'Not connected yet — please wait a moment.'); return; }
+    if (!isConnected()) { system(groupLog, 'Not connected yet — please wait a moment.'); return; }
     if (!rateOk(groupLog)) return;
     pub('group/msg', { from: myId, nick: nick, text: text, ts: Date.now() });
     pub('group/typing', { from: myId, nick: nick, typing: false });
@@ -371,7 +482,7 @@
     pub('stranger/lobby', { from: myId, nick: nick, state: 'waiting', ts: Date.now() });
   }
   function startSearch() {
-    if (!connected) { system(strangerLog, 'Not connected yet — please wait a moment, then press Start.'); return; }
+    if (!isConnected()) { system(strangerLog, 'Not connected yet — please wait a moment, then press Start.'); return; }
     leaveRoom(false);
     stranger.state = 'waiting'; stranger.partner = null; stranger.room = null;
     setStrangerUI();
@@ -398,7 +509,7 @@
     stranger.partnerNick = cleanNick(partnerNick);
     stranger.state = 'chatting'; stranger.lastSeen = Date.now();
     clearInterval(lobbyTimer); clearTimeout(inviteTimer);
-    client.subscribe([
+    if (client && mqttConnected) client.subscribe([
       BASE + 'stranger/room/' + room + '/msg',
       BASE + 'stranger/room/' + room + '/typing',
       BASE + 'stranger/room/' + room + '/presence',
@@ -506,5 +617,6 @@
 
   setStrangerUI();
   system(strangerLog, 'Press Start and we will match you randomly with one other visitor. Anonymous, text only.');
+  loadNostr(0);
   loadMqtt(0);
 })();
