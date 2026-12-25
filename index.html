@@ -104,7 +104,30 @@
 
 <section class="block" id="prayer-times">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Salah</div><h2>Prayer Times — Dhaka</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p id="prayer-date">Today's prayer times for Dhaka, Bangladesh.</p></div>
+    <div class="sec-head reveal"><div class="kicker">Salah</div><h2>Prayer Times — Anywhere in the World</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p id="prayer-date">Today's prayer times for Dhaka, Bangladesh.</p></div>
+    <form class="prayer-controls reveal" id="prayer-form">
+      <label>City<input class="input" id="prayer-city" type="text" value="Dhaka" autocomplete="off" placeholder="e.g. London"></label>
+      <label>Country<input class="input" id="prayer-country" type="text" value="Bangladesh" autocomplete="off" placeholder="e.g. United Kingdom"></label>
+      <label>Calculation method<select class="input" id="prayer-method">
+        <option value="1" selected>Karachi (Hanafi)</option>
+        <option value="3">Muslim World League</option>
+        <option value="2">ISNA (North America)</option>
+        <option value="4">Makkah — Umm al-Qura</option>
+        <option value="5">Egyptian General Authority</option>
+      </select></label>
+      <div class="prayer-actions"><button class="btn btn-gold btn-sm" type="submit">Show Times</button>
+      <button class="btn btn-outline btn-sm" type="button" id="prayer-locate">Use My Location</button></div>
+    </form>
+    <div class="chip-row prayer-cities reveal" aria-label="Popular cities">
+      <button type="button" class="chip city-chip" data-city="Dhaka" data-country="Bangladesh">Dhaka</button>
+      <button type="button" class="chip city-chip" data-city="Makkah" data-country="Saudi Arabia">Makkah</button>
+      <button type="button" class="chip city-chip" data-city="Madinah" data-country="Saudi Arabia">Madinah</button>
+      <button type="button" class="chip city-chip" data-city="London" data-country="United Kingdom">London</button>
+      <button type="button" class="chip city-chip" data-city="New York" data-country="United States">New York</button>
+      <button type="button" class="chip city-chip" data-city="Kuala Lumpur" data-country="Malaysia">Kuala Lumpur</button>
+      <button type="button" class="chip city-chip" data-city="Dubai" data-country="United Arab Emirates">Dubai</button>
+      <button type="button" class="chip city-chip" data-city="Istanbul" data-country="Turkey">Istanbul</button>
+    </div>
     <div class="prayer-grid reveal" id="prayer-grid" aria-live="polite">
       <div class="prayer-card" data-prayer="Fajr"><span>Fajr</span><b>—</b></div>
       <div class="prayer-card" data-prayer="Sunrise"><span>Sunrise</span><b>—</b></div>
@@ -114,6 +137,31 @@
       <div class="prayer-card" data-prayer="Isha"><span>Isha</span><b>—</b></div>
     </div>
     <p class="note reveal" id="prayer-note">Loading prayer times… Source: <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan</a>. Please confirm with your local mosque.</p>
+  </div>
+</section>
+
+<section class="block alt" id="salafi-mosques">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Masjid Finder</div><h2>Salafi Mosques in Bangladesh</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Locations of Salafi / Ahle Hadith mosques across Bangladesh.</p></div>
+    <p class="note reveal">Find a Salafi / Ahle Hadith mosque near you. Search your district or area, or browse by division — results open in Google Maps. Please verify the mosque and prayer times locally before travelling.</p>
+    <form class="mosque-search reveal" id="mosque-form" role="search">
+      <label class="sr-only" for="mosque-input">District or area</label>
+      <input class="input" id="mosque-input" type="search" placeholder="Your district or area — e.g. Uttara, Gazipur, Chattogram" autocomplete="off">
+      <button class="btn btn-gold btn-sm" type="submit">Find Mosque</button>
+    </form>
+    <div class="chip-row reveal" aria-label="Search by division"><a class="chip div-chip" href="https://www.google.com/maps/search/Salafi+mosque+Ahle+Hadith+mosque+Dhaka+Division+Bangladesh" target="_blank" rel="noopener">Dhaka Division</a><a class="chip div-chip" href="https://www.google.com/maps/search/Salafi+mosque+Ahle+Hadith+mosque+Chattogram+Division+Bangladesh" target="_blank" rel="noopener">Chattogram Division</a><a class="chip div-chip" href="https://www.google.com/maps/search/Salafi+mosque+Ahle+Hadith+mosque+Khulna+Division+Bangladesh" target="_blank" rel="noopener">Khulna Division</a><a class="chip div-chip" href="https://www.google.com/maps/search/Salafi+mosque+Ahle+Hadith+mosque+Rajshahi+Division+Bangladesh" target="_blank" rel="noopener">Rajshahi Division</a><a class="chip div-chip" href="https://www.google.com/maps/search/Salafi+mosque+Ahle+Hadith+mosque+Barishal+Division+Bangladesh" target="_blank" rel="noopener">Barishal Division</a><a class="chip div-chip" href="https://www.google.com/maps/search/Salafi+mosque+Ahle+Hadith+mosque+Sylhet+Division+Bangladesh" target="_blank" rel="noopener">Sylhet Division</a><a class="chip div-chip" href="https://www.google.com/maps/search/Salafi+mosque+Ahle+Hadith+mosque+Rangpur+Division+Bangladesh" target="_blank" rel="noopener">Rangpur Division</a><a class="chip div-chip" href="https://www.google.com/maps/search/Salafi+mosque+Ahle+Hadith+mosque+Mymensingh+Division+Bangladesh" target="_blank" rel="noopener">Mymensingh Division</a></div>
+    <div class="grid grid-2">
+      <article class="card exam-card reveal"><div class="icon" aria-hidden="true">۞</div><h3>DS Islamic Center — Uttara, Dhaka</h3>
+        <p>Sector 13, Road 10, House 10 (4th floor), Uttara, Dhaka-1230.</p>
+        <p class="exam-src">Friday halaqa every Friday; a listening arrangement is available for women.</p>
+        <div class="btn-row"><a class="btn btn-gold btn-sm" href="https://www.google.com/maps/search/DS+Islamic+Center+Sector+13+Road+10+House+10+Uttara+Dhaka" target="_blank" rel="noopener">Open in Google Maps</a>
+        <a class="btn btn-outline btn-sm" href="https://www.facebook.com/dsislamiccenter" target="_blank" rel="noopener">Facebook</a></div></article>
+      <article class="card exam-card reveal"><div class="icon" aria-hidden="true">☾</div><h3>Salafi Mosque Directory — 64 Districts</h3>
+        <p>Salafi Connect maintains a directory of Salafi / Ahle Hadith mosques across all 64 districts of Bangladesh, with addresses and map locations.</p>
+        <p class="exam-src">Directory maintained by Salafi Connect — please verify details locally.</p>
+        <div class="btn-row"><a class="btn btn-gold btn-sm" href="https://salaficonnect.com/salafi-masjids" target="_blank" rel="noopener">Open Directory</a>
+        <a class="btn btn-outline btn-sm" href="https://play.google.com/store/apps/details?id=com.salaficonnect.masjids" target="_blank" rel="noopener">Android App</a></div></article>
+    </div>
   </div>
 </section>
 
@@ -329,15 +377,8 @@
 
 <section class="block" id="updates">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Updates</div><h2>Upcoming Exams &amp; Events</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>My upcoming exams and events — updated as dates are announced.</p></div>
+    <div class="sec-head reveal"><div class="kicker">Updates</div><h2>Exam, Course &amp; Event Updates</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Bangladesh board exam dates, courses, halaqa and events — updated as dates are announced.</p></div>
     <!-- UPDATES: edit the cards below when dates change. Keep dates honest: write "To be announced" until confirmed. -->
-    <h3 class="social-group reveal">Exams</h3>
-    <div class="grid grid-3">
-      <article class="card reveal"><div class="icon" aria-hidden="true">✎</div><h3>Mechanics of Materials</h3><p>Retake exam to be taken.</p><span class="result">Date: To be announced</span></article>
-      <article class="card reveal"><div class="icon" aria-hidden="true">⚙</div><h3>Fundamentals of Mechanical Engineering</h3><p>Retake exam to be taken.</p><span class="result">Date: To be announced</span></article>
-      <article class="card reveal"><div class="icon" aria-hidden="true">✦</div><h3>Physics II</h3><p>Retake exam to be taken.</p><span class="result">Date: To be announced</span></article>
-    </div>
-    <p class="note reveal">Fall 2026 finals completed in December 2026 — Apparel Merchandising, Wet Processing II, Accounting and Principles of Marketing.</p>
 
     <!-- BANGLADESH BOARD EXAMS: edit dates/status here when a board publishes a new routine.
          Keep the source note honest and keep "To be announced" until a routine is official. -->
@@ -380,6 +421,14 @@
         <p class="exam-src">Registration is free, but mandatory.</p>
         <span class="result">26 Dec 2026 • 8:30 PM</span></article>
     </div>
+
+
+    <!-- GOVT JOB CIRCULARS (verified 25 Dec 2026): update posters/deadlines here as new circulars come.
+         Keep only circulars whose deadline has not passed; verify on the official site before posting. -->
+    <h3 class="social-group reveal" id="govt-jobs">Government Job Circular Updates</h3>
+    <p class="note reveal">Latest Bangladesh government job circulars with application deadlines. Always verify the official circular before applying — and never pay anyone except the official application fee.</p>
+    <div class="job-grid"><article class="job-poster reveal"><div class="job-poster-top"><span class="job-badge">Govt Job Circular</span></div><h3>Bangladesh Police</h3><p class="job-post">Cadet Sub-Inspector (Unarmed)</p><p class="job-deadline">Application deadline<br><strong>26 December 2026</strong></p><span class="countdown" data-countdown="2026-12-26" data-countdown-kind="deadline">Counting days…</span><div class="btn-row"><a class="btn btn-gold btn-sm" href="https://alljobs.teletalk.com.bd/" target="_blank" rel="noopener">Apply / Details</a><a class="btn btn-outline btn-sm" href="https://www.jobniyog.com/jobs" target="_blank" rel="noopener">Circular List</a></div></article><article class="job-poster reveal"><div class="job-poster-top"><span class="job-badge">Govt Job Circular</span><span class="job-vac">150 posts</span></div><h3>Bangladesh Bank</h3><p class="job-post">Assistant Director (General)</p><p class="job-deadline">Application deadline<br><strong>27 December 2026</strong></p><span class="countdown" data-countdown="2026-12-27" data-countdown-kind="deadline">Counting days…</span><div class="btn-row"><a class="btn btn-gold btn-sm" href="https://erecruitment.bb.org.bd/" target="_blank" rel="noopener">Apply / Details</a><a class="btn btn-outline btn-sm" href="https://www.jobniyog.com/jobs" target="_blank" rel="noopener">Circular List</a></div></article><article class="job-poster reveal"><div class="job-poster-top"><span class="job-badge">Govt Job Circular</span><span class="job-vac">490 posts</span></div><h3>Postmaster General, Central Circle, Dhaka</h3><p class="job-post">Postal Operator and other posts</p><p class="job-deadline">Application deadline<br><strong>30 December 2026</strong></p><span class="countdown" data-countdown="2026-12-30" data-countdown-kind="deadline">Counting days…</span><div class="btn-row"><a class="btn btn-gold btn-sm" href="https://alljobs.teletalk.com.bd/" target="_blank" rel="noopener">Apply / Details</a><a class="btn btn-outline btn-sm" href="https://www.jobniyog.com/jobs" target="_blank" rel="noopener">Circular List</a></div></article><article class="job-poster reveal"><div class="job-poster-top"><span class="job-badge">Govt Job Circular</span></div><h3>Anti-Corruption Commission (ACC)</h3><p class="job-post">Various posts</p><p class="job-deadline">Application deadline<br><strong>31 December 2026</strong></p><span class="countdown" data-countdown="2026-12-31" data-countdown-kind="deadline">Counting days…</span><div class="btn-row"><a class="btn btn-gold btn-sm" href="https://alljobs.teletalk.com.bd/" target="_blank" rel="noopener">Apply / Details</a><a class="btn btn-outline btn-sm" href="https://www.jobniyog.com/jobs" target="_blank" rel="noopener">Circular List</a></div></article><article class="job-poster reveal"><div class="job-poster-top"><span class="job-badge">Govt Job Circular</span><span class="job-vac">878 posts</span></div><h3>Bangladesh Water Development Board (BWDB)</h3><p class="job-post">Various posts</p><p class="job-deadline">Application deadline<br><strong>4 January 2027</strong></p><span class="countdown" data-countdown="2027-01-04" data-countdown-kind="deadline">Counting days…</span><div class="btn-row"><a class="btn btn-gold btn-sm" href="https://alljobs.teletalk.com.bd/" target="_blank" rel="noopener">Apply / Details</a><a class="btn btn-outline btn-sm" href="https://www.jobniyog.com/jobs" target="_blank" rel="noopener">Circular List</a></div></article><article class="job-poster reveal"><div class="job-poster-top"><span class="job-badge">Govt Job Circular</span><span class="job-vac">302 posts</span></div><h3>Ministry of Land</h3><p class="job-post">Surveyor</p><p class="job-deadline">Application deadline<br><strong>12 January 2027</strong></p><span class="countdown" data-countdown="2027-01-12" data-countdown-kind="deadline">Counting days…</span><div class="btn-row"><a class="btn btn-gold btn-sm" href="https://alljobs.teletalk.com.bd/" target="_blank" rel="noopener">Apply / Details</a><a class="btn btn-outline btn-sm" href="https://www.jobniyog.com/jobs" target="_blank" rel="noopener">Circular List</a></div></article><article class="job-poster reveal"><div class="job-poster-top"><span class="job-badge">Govt Job Circular</span></div><h3>Bangladesh Army</h3><p class="job-post">Sainik (GD / TT)</p><p class="job-deadline">Application deadline<br><strong>31 January 2027</strong></p><span class="countdown" data-countdown="2027-01-31" data-countdown-kind="deadline">Counting days…</span><div class="btn-row"><a class="btn btn-gold btn-sm" href="https://alljobs.teletalk.com.bd/" target="_blank" rel="noopener">Apply / Details</a><a class="btn btn-outline btn-sm" href="https://www.jobniyog.com/jobs" target="_blank" rel="noopener">Circular List</a></div></article></div>
+    <div class="cta reveal"><a class="btn btn-outline" href="https://alljobs.teletalk.com.bd/" target="_blank" rel="noopener">Teletalk All Jobs</a><a class="btn btn-outline" href="https://www.bdjobs.com/" target="_blank" rel="noopener">Bdjobs</a><a class="btn btn-outline" href="https://www.jobniyog.com/jobs" target="_blank" rel="noopener">All Circulars</a></div>
 
     <h3 class="social-group reveal">Events</h3>
     <div class="grid grid-2">

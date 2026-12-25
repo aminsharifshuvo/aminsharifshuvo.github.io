@@ -133,3 +133,29 @@ button.chip,a.chip{font:inherit;cursor:pointer}
 .about-photo{display:block;width:min(220px,70%);margin:0 auto 1.2rem;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;border-radius:999px 999px 22px 22px;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(201,162,39,.18),0 16px 36px rgba(0,0,0,.45)}
 .stat-card a#active-now{color:var(--gold-2);font-weight:800;font-size:1.05rem;text-decoration:underline;text-underline-offset:4px}
 .stat-card a#active-now:hover{color:#fff}
+
+/* ---------- World prayer times / mosques / news / govt jobs ---------- */
+.prayer-controls{display:grid;grid-template-columns:1fr 1fr 1.2fr auto;gap:.8rem;align-items:end;max-width:980px;margin:0 auto 1rem;text-align:left}
+.prayer-controls label{display:flex;flex-direction:column;gap:.35rem;font-weight:700;font-size:.88rem;color:var(--gold-2)}
+.prayer-actions{display:flex;gap:.5rem;flex-wrap:wrap}
+.prayer-cities{justify-content:center;margin-bottom:1.2rem}
+button.city-chip{cursor:pointer;font:inherit}
+button.city-chip:hover{border-color:var(--gold);color:var(--gold-2)}
+.mosque-search{display:flex;gap:.6rem;max-width:720px;margin:0 auto 1rem}
+.mosque-search .input{flex:1}
+a.div-chip{text-decoration:none}
+a.div-chip:hover{border-color:var(--gold);color:var(--gold-2)}
+.job-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.1rem;margin:1rem 0}
+.job-poster{position:relative;border:1px solid rgba(201,162,39,.55);border-radius:18px;padding:1.3rem 1.2rem;background:linear-gradient(165deg,rgba(201,162,39,.16),rgba(6,42,32,.92) 45%,rgba(3,24,18,.97));box-shadow:0 16px 38px rgba(0,0,0,.45),inset 0 0 0 1px rgba(244,226,160,.12);text-align:center}
+.job-poster::before{content:"";position:absolute;inset:7px;border:1px dashed rgba(201,162,39,.4);border-radius:13px;pointer-events:none}
+.job-poster-top{display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem}
+.job-badge{background:var(--gold);color:#1a1405;font-weight:800;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;padding:.28rem .7rem;border-radius:999px}
+.job-vac{border:1px solid var(--gold);color:var(--gold-2);font-weight:800;font-size:.72rem;padding:.28rem .7rem;border-radius:999px}
+.job-poster h3{margin:.2rem 0 .3rem;font-size:1.18rem}
+.job-post{color:var(--muted);margin:.1rem 0 .8rem}
+.job-deadline{margin:.4rem 0 .6rem;color:var(--muted);font-size:.9rem}
+.job-deadline strong{color:#fff;font-size:1.05rem}
+.job-poster .countdown{display:inline-block;margin-bottom:.9rem}
+.job-poster .btn-row{justify-content:center}
+@media(max-width:820px){.prayer-controls{grid-template-columns:1fr 1fr}.mosque-search{flex-direction:column}}
+@media(max-width:520px){.prayer-controls{grid-template-columns:1fr}}

@@ -151,7 +151,10 @@
     { title: "Dashboard", url: "index.html#dashboard", desc: "History, favourites, notifications, visitors", keys: "dashboard history favourites notifications visitors" },
     { title: "Universal Search", url: "index.html#search", desc: "Search this site, news, products, AI and the web", keys: "search find universal" },
     { title: "Categories", url: "index.html#categories", desc: "Browse all 18 categories", keys: "categories browse hub sections" },
-    { title: "Prayer Times — Dhaka", url: "index.html#prayer-times", desc: "Fajr, Dhuhr, Asr, Maghrib, Isha", keys: "prayer salah namaz fajr maghrib dhaka time" },
+    { title: "Prayer Times — Worldwide", url: "index.html#prayer-times", desc: "Fajr, Dhuhr, Asr, Maghrib, Isha for any city", keys: "prayer salah namaz fajr maghrib dhaka makkah world city time" },
+    { title: "Salafi Mosques in Bangladesh", url: "index.html#salafi-mosques", desc: "Find a Salafi / Ahle Hadith mosque by district or division", keys: "salafi mosque masjid ahle hadith location ds islamic center uttara bangladesh" },
+    { title: "Government Job Circulars", url: "index.html#govt-jobs", desc: "Latest Bangladesh government job posters and deadlines", keys: "government job circular chakri niyog police bank army bwdb acc" },
+    { title: "Bangladeshi News", url: "explore.html#news", desc: "Somoy, Naya Diganta, Amar Desh, Prothom Alo and more", keys: "news newspaper somoy naya diganta amar desh prothom alo jugantor bdnews24" },
     { title: "Hadith of the Day", url: "index.html#daily-hadith", desc: "A daily authentic reminder", keys: "daily hadith reminder quote" },
     { title: "About Me", url: "index.html#about", desc: "About Amin Sharif Shuvo", keys: "about profile biography textile diu" },
     { title: "My CV", url: "index.html#cv", desc: "Curriculum vitae and PDF download", keys: "cv resume curriculum vitae download pdf" },
@@ -164,7 +167,19 @@
 
   var SEARCH_ENGINES = {
     news: [
-      { name: "Google News", url: "https://news.google.com/search?q=" }
+      { name: "Google News", url: "https://news.google.com/search?q=" },
+      { name: "Somoy News", url: "https://news.google.com/search?q=site%3Asomoynews.com.bd%20" },
+      { name: "Naya Diganta", url: "https://news.google.com/search?q=site%3Awww.dailynayadiganta.com%20" },
+      { name: "Amar Desh", url: "https://news.google.com/search?q=site%3Awww.dailyamardesh.com%20" },
+      { name: "Prothom Alo", url: "https://news.google.com/search?q=site%3Awww.prothomalo.com%20" },
+      { name: "The Daily Star", url: "https://news.google.com/search?q=site%3Awww.thedailystar.net%20" },
+      { name: "Jugantor", url: "https://news.google.com/search?q=site%3Awww.jugantor.com%20" },
+      { name: "Ittefaq", url: "https://news.google.com/search?q=site%3Awww.ittefaq.com.bd%20" },
+      { name: "Kaler Kantho", url: "https://news.google.com/search?q=site%3Awww.kalerkantho.com%20" },
+      { name: "Bangladesh Pratidin", url: "https://news.google.com/search?q=site%3Awww.bd-pratidin.com%20" },
+      { name: "Dhaka Tribune", url: "https://news.google.com/search?q=site%3Awww.dhakatribune.com%20" },
+      { name: "Jamuna TV", url: "https://news.google.com/search?q=site%3Awww.jamuna.tv%20" },
+      { name: "Channel 24", url: "https://news.google.com/search?q=site%3Awww.channel24bd.tv%20" }
     ],
     product: [
       { name: "Daraz", url: "https://www.daraz.com.bd/catalog/?q=" },
@@ -348,3 +363,29 @@
     document.addEventListener("DOMContentLoaded", init);
   } else { init(); }
 })();
+
+  /* ---------- Salafi mosque search (Google Maps) ---------- */
+  document.querySelectorAll(".mosque-search").forEach(function (form) {
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var input = form.querySelector("input");
+      var q = input ? input.value.trim() : "";
+      var query = q ? "Salafi mosque Ahle Hadith mosque near " + q + ", Bangladesh"
+                    : "Salafi mosque Ahle Hadith mosque Bangladesh";
+      window.open("https://www.google.com/maps/search/" + encodeURIComponent(query), "_blank", "noopener");
+    });
+  });
+
+  /* ---------- Days-left countdowns (exams, job deadlines) ---------- */
+  document.querySelectorAll("[data-countdown]").forEach(function (el) {
+    var parts = (el.getAttribute("data-countdown") || "").split("-").map(Number);
+    if (parts.length !== 3 || parts.some(isNaN)) return;
+    var today = new Date(); today.setHours(0, 0, 0, 0);
+    var target = new Date(parts[0], parts[1] - 1, parts[2]);
+    var days = Math.round((target - today) / 86400000);
+    var deadline = el.getAttribute("data-countdown-kind") === "deadline";
+    el.textContent = days > 1 ? days + " days left" :
+      days === 1 ? (deadline ? "Last day tomorrow" : "Starts tomorrow") :
+      days === 0 ? (deadline ? "Deadline today" : "Starts today") :
+      (deadline ? "Deadline passed" : "Date has passed — check for updates");
+  });

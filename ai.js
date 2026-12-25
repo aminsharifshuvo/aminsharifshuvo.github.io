@@ -65,7 +65,13 @@ function assistantReply(input) {
   }
 
   if (has('prayer', 'salah', 'salat', 'namaz', 'fajr', 'maghrib', 'isha', 'dhuhr', 'asr')) {
-    return 'Today\'s prayer times for Dhaka are on the home page: index.html#prayer-times — it shows Fajr, Dhuhr, Asr, Maghrib and Isha, with the next prayer highlighted.';
+    return 'Prayer times for any city in the world are on the home page: index.html#prayer-times — search your city or use your location. It shows Fajr, Dhuhr, Asr, Maghrib and Isha, with the next prayer highlighted.';
+  }
+  if (has('mosque', 'masjid', 'salafi mosque')) {
+    return 'Salafi / Ahle Hadith mosque locations in Bangladesh are on the home page: index.html#salafi-mosques — search by district or division, with the Salafi Connect 64-district directory.';
+  }
+  if (has('job', 'chakri', 'circular', 'niyog')) {
+    return 'Latest Bangladesh government job circulars with deadlines are on the home page: index.html#govt-jobs — always verify the official circular before applying.';
   }
   if (has('ssc')) {
     return 'SSC & Equivalent 2027: the exams are scheduled from 14 March to 15 April 2027. See the exam section on the home page: index.html#updates';

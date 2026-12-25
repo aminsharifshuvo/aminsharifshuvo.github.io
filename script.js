@@ -160,56 +160,105 @@
     if (nextBtn) nextBtn.addEventListener("click", function () { showReminder(idx + 1); });
   }
 
-  /* Prayer times — Dhaka, via Aladhan */
+  /* Prayer times — anywhere in the world, via Aladhan */
   var prayerGrid = document.getElementById("prayer-grid");
   if (prayerGrid) {
     var prayerNote = document.getElementById("prayer-note");
     var prayerDate = document.getElementById("prayer-date");
-    var isFriday = new Date().getDay() === 5;
-    if (isFriday) {
-      var dl = document.getElementById("dhuhr-label");
-      if (dl) dl.textContent = "Jumu'ah";
-    }
+    var cityInput = document.getElementById("prayer-city");
+    var countryInput = document.getElementById("prayer-country");
+    var methodSelect = document.getElementById("prayer-method");
+    var methodNames = { "1": "Karachi", "3": "Muslim World League", "2": "ISNA", "4": "Makkah (Umm al-Qura)", "5": "Egyptian" };
     function fmt12(t) {
       var p = t.split(":"), h = parseInt(p[0], 10), m = p[1];
       var ap = h >= 12 ? "PM" : "AM";
       h = h % 12 || 12;
       return h + ":" + m + " " + ap;
     }
-    fetch("https://api.aladhan.com/v1/timingsByCity?city=Dhaka&country=Bangladesh&method=1")
-      .then(function (r) { if (!r.ok) throw new Error("bad response"); return r.json(); })
-      .then(function (data) {
-        var t = data.data.timings;
-        var order = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
-        var nowMin = new Date().getHours() * 60 + new Date().getMinutes();
-        var nextSet = false;
-        order.forEach(function (name) {
-          var card = prayerGrid.querySelector('[data-prayer="' + name + '"]');
-          if (!card || !t[name]) return;
-          var clean = t[name].split(" ")[0];
-          card.querySelector("b").textContent = fmt12(clean);
-          var mins = parseInt(clean.split(":")[0], 10) * 60 + parseInt(clean.split(":")[1], 10);
-          if (!nextSet && name !== "Sunrise" && mins > nowMin) {
-            card.classList.add("next");
-            nextSet = true;
-          }
-        });
-        if (!nextSet) {
-          var fajr = prayerGrid.querySelector('[data-prayer="Fajr"]');
-          if (fajr) fajr.classList.add("next");
-        }
-        if (prayerDate && data.data.date && data.data.date.readable) {
-          prayerDate.textContent = data.data.date.readable + " — Dhaka, Bangladesh";
-        }
-        if (prayerNote) {
-          prayerNote.innerHTML = 'Source: <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan</a> (Karachi method). Please confirm with your local mosque.';
-        }
-      })
-      .catch(function () {
-        if (prayerNote) {
-          prayerNote.innerHTML = 'Prayer times could not be loaded right now. See <a href="https://aladhan.com/prayer-times" target="_blank" rel="noopener">Aladhan prayer times</a> or ask your local mosque.';
-        }
+    function renderPrayer(data, placeLabel) {
+      var t = data.data.timings;
+      var order = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+      var nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+      var nextSet = false;
+      var dl = document.getElementById("dhuhr-label");
+      if (dl) dl.textContent = new Date().getDay() === 5 ? "Jumu'ah" : "Dhuhr";
+      order.forEach(function (name) {
+        var card = prayerGrid.querySelector('[data-prayer="' + name + '"]');
+        if (!card || !t[name]) return;
+        card.classList.remove("next");
+        var clean = t[name].split(" ")[0];
+        card.querySelector("b").textContent = fmt12(clean);
+        var mins = parseInt(clean.split(":")[0], 10) * 60 + parseInt(clean.split(":")[1], 10);
+        if (!nextSet && name !== "Sunrise" && mins > nowMin) { card.classList.add("next"); nextSet = true; }
       });
+      if (!nextSet) {
+        var fajr = prayerGrid.querySelector('[data-prayer="Fajr"]');
+        if (fajr) fajr.classList.add("next");
+      }
+      if (prayerDate && data.data.date && data.data.date.readable) {
+        var hijri = data.data.date.hijri ? " • " + data.data.date.hijri.day + " " + data.data.date.hijri.month.en + " " + data.data.date.hijri.year + " AH" : "";
+        prayerDate.textContent = data.data.date.readable + hijri + " — " + placeLabel;
+      }
+      if (prayerNote) {
+        var m = methodSelect ? methodSelect.value : "1";
+        prayerNote.innerHTML = 'Source: <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan</a> (' + (methodNames[m] || "Karachi") + ' method). Times are for the selected place; please confirm with your local mosque.';
+      }
+    }
+    function prayerError(msg) {
+      if (prayerNote) prayerNote.innerHTML = msg + ' See <a href="https://aladhan.com/prayer-times" target="_blank" rel="noopener">Aladhan prayer times</a> or ask your local mosque.';
+    }
+    function loadByCity(city, country) {
+      var method = methodSelect ? methodSelect.value : "1";
+      if (prayerNote) prayerNote.textContent = "Loading prayer times for " + city + ", " + country + "…";
+      fetch("https://api.aladhan.com/v1/timingsByCity?city=" + encodeURIComponent(city) + "&country=" + encodeURIComponent(country) + "&method=" + encodeURIComponent(method))
+        .then(function (r) { if (!r.ok) throw new Error("bad response"); return r.json(); })
+        .then(function (data) {
+          if (!data || !data.data || !data.data.timings) throw new Error("no timings");
+          renderPrayer(data, city + ", " + country);
+        })
+        .catch(function () { prayerError("Prayer times could not be loaded for " + city + ", " + country + " — please check the spelling and try again."); });
+    }
+    function loadByCoords(lat, lon) {
+      var method = methodSelect ? methodSelect.value : "1";
+      if (prayerNote) prayerNote.textContent = "Loading prayer times for your location…";
+      fetch("https://api.aladhan.com/v1/timings?latitude=" + lat + "&longitude=" + lon + "&method=" + encodeURIComponent(method))
+        .then(function (r) { if (!r.ok) throw new Error("bad response"); return r.json(); })
+        .then(function (data) {
+          if (!data || !data.data || !data.data.timings) throw new Error("no timings");
+          var tz = data.data.meta && data.data.meta.timezone ? data.data.meta.timezone.replace(/_/g, " ") : "Your location";
+          renderPrayer(data, tz);
+        })
+        .catch(function () { prayerError("Prayer times could not be loaded for your location right now."); });
+    }
+    var prayerForm = document.getElementById("prayer-form");
+    if (prayerForm) prayerForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var city = (cityInput.value || "").trim(), country = (countryInput.value || "").trim();
+      if (!city || !country) { prayerError("Please enter both a city and a country."); return; }
+      loadByCity(city, country);
+    });
+    document.querySelectorAll(".city-chip").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        cityInput.value = chip.getAttribute("data-city");
+        countryInput.value = chip.getAttribute("data-country");
+        loadByCity(cityInput.value, countryInput.value);
+      });
+    });
+    if (methodSelect) methodSelect.addEventListener("change", function () {
+      var city = (cityInput.value || "Dhaka").trim(), country = (countryInput.value || "Bangladesh").trim();
+      if (city && country) loadByCity(city, country);
+    });
+    var locateBtn = document.getElementById("prayer-locate");
+    if (locateBtn) locateBtn.addEventListener("click", function () {
+      if (!navigator.geolocation) { prayerError("Location is not available in this browser."); return; }
+      if (prayerNote) prayerNote.textContent = "Finding your location…";
+      navigator.geolocation.getCurrentPosition(
+        function (pos) { loadByCoords(pos.coords.latitude.toFixed(5), pos.coords.longitude.toFixed(5)); },
+        function () { prayerError("Location permission was not given — search by city instead."); },
+        { timeout: 10000 }
+      );
+    });
+    loadByCity("Dhaka", "Bangladesh");
   }
 
   /* Gallery filters + lightbox */
