@@ -1,0 +1,437 @@
+/* Amin Sharif Shuvo — community group chat + 1-to-1 stranger chat.
+   Free implementation over a public MQTT broker (WebSocket). No account, no paid backend.
+   HONEST NOTE: public broker = messages are NOT private or end-to-end encrypted.
+   Topics are namespaced under aminsharifshuvo-website/v1/. Text only. */
+(function () {
+  'use strict';
+
+  var BASE = 'aminsharifshuvo-website/v1/';
+  var BROKERS = [
+    'wss://broker.emqx.io:8084/mqtt',
+    'wss://test.mosquitto.org:8081/mqtt',
+    'wss://broker.hivemq.com:8884/mqtt'
+  ];
+  var CDN = [
+    'https://unpkg.com/mqtt@5.10.1/dist/mqtt.min.js',
+    'https://cdn.jsdelivr.net/npm/mqtt@5.10.1/dist/mqtt.min.js'
+  ];
+  var MAX_LEN = 500;
+  var MIN_GAP_MS = 900;          // rate limit: at most ~1 message per 0.9s
+  var BURST_MAX = 6, BURST_MS = 10000;
+
+  function $(id) { return document.getElementById(id); }
+  function rand(n) {
+    var s = '', c = 'abcdefghijklmnopqrstuvwxyz0123456789';
+    for (var i = 0; i < n; i++) s += c[Math.floor(Math.random() * c.length)];
+    return s;
+  }
+  var myId = 'u' + rand(12);
+
+  /* ---------- Profanity filter (English + roman Bangla), mask with *** ---------- */
+  var BAD = ['fuck', 'fucking', 'fucker', 'shit', 'bitch', 'bastard', 'asshole', 'dick', 'pussy',
+    'cunt', 'whore', 'slut', 'nigger', 'nigga', 'faggot', 'motherfucker', 'porn', 'sex chat',
+    'bal', 'baal', 'choda', 'chod', 'magi', 'khanki', 'shala', 'shali', 'haramjada', 'haramjadi',
+    'kutta', 'kuttta', 'suor', 'shuyorer', 'bokachoda', 'madarchod', 'bainchod', 'chudir',
+    'nunu', 'dud', 'gaand', 'gand', 'lund', 'chut', 'randi', 'bessha', 'faltu magi'];
+  var BAD_RE = new RegExp('\\b(' + BAD.map(function (w) {
+    return w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  }).join('|') + ')\\b', 'gi');
+  function clean(text) {
+    return String(text || '').replace(BAD_RE, '***').slice(0, MAX_LEN);
+  }
+  function cleanNick(n) {
+    n = clean(String(n || '').replace(/[<>"'&]/g, '').trim()).slice(0, 24);
+    return n || ('Guest-' + myId.slice(1, 6));
+  }
+
+  /* ---------- Nickname (stored locally) ---------- */
+  var nickInput = $('chat-nick');
+  var nick = cleanNick(localStorage.getItem('ass-chat-nick') || '');
+  nickInput.value = localStorage.getItem('ass-chat-nick') || '';
+  nickInput.placeholder = nick;
+  nickInput.addEventListener('change', function () {
+    nick = cleanNick(nickInput.value);
+    try { localStorage.setItem('ass-chat-nick', nickInput.value.trim()); } catch (e) {}
+    announcePresence();
+    system(groupLog, 'You are now chatting as ' + nick + '.');
+  });
+
+  /* ---------- Tabs ---------- */
+  var tabs = document.querySelectorAll('.tab-btn[data-panel]');
+  function showPanel(id) {
+    tabs.forEach(function (t) {
+      var on = t.getAttribute('data-panel') === id;
+      t.classList.toggle('active', on);
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      $(t.getAttribute('data-panel')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      showPanel(t.getAttribute('data-panel'));
+      history.replaceState(null, '', t.getAttribute('data-panel') === 'panel-stranger' ? '#stranger' : '#group');
+    });
+  });
+  if (location.hash === '#stranger') showPanel('panel-stranger');
+
+  /* ---------- Message rendering (textContent only — no HTML injection) ---------- */
+  var groupLog = $('group-log'), strangerLog = $('stranger-log');
+  function timeStr(ts) {
+    var d = new Date(ts || Date.now());
+    return ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2);
+  }
+  function addMsg(log, who, text, ts, mine) {
+    var row = document.createElement('div');
+    row.className = 'chat-line' + (mine ? ' mine' : '');
+    var head = document.createElement('div');
+    head.className = 'chat-line-head';
+    var name = document.createElement('b'); name.textContent = cleanNick(who);
+    var time = document.createElement('time'); time.textContent = timeStr(ts);
+    head.appendChild(name); head.appendChild(time);
+    var body = document.createElement('div');
+    body.className = 'chat-line-body'; body.textContent = clean(text);
+    row.appendChild(head); row.appendChild(body);
+    log.appendChild(row);
+    while (log.children.length > 200) log.removeChild(log.firstChild);
+    log.scrollTop = log.scrollHeight;
+  }
+  function system(log, text) {
+    var row = document.createElement('div');
+    row.className = 'chat-system'; row.textContent = text;
+    log.appendChild(row);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  /* ---------- Rate limit ---------- */
+  var sendTimes = [];
+  function rateOk(log) {
+    var now = Date.now();
+    sendTimes = sendTimes.filter(function (t) { return now - t < BURST_MS; });
+    if (sendTimes.length && now - sendTimes[sendTimes.length - 1] < MIN_GAP_MS) {
+      system(log, 'Please wait a moment before sending again.'); return false;
+    }
+    if (sendTimes.length >= BURST_MAX) {
+      system(log, 'You are sending too fast. Please slow down.'); return false;
+    }
+    sendTimes.push(now); return true;
+  }
+
+  /* ---------- Blocked users (local) ---------- */
+  var blocked = [];
+  try { blocked = JSON.parse(localStorage.getItem('ass-chat-blocked') || '[]'); } catch (e) {}
+  function block(id) {
+    if (blocked.indexOf(id) < 0) blocked.push(id);
+    try { localStorage.setItem('ass-chat-blocked', JSON.stringify(blocked.slice(-100))); } catch (e) {}
+  }
+
+  /* ---------- MQTT connection with broker fallback ---------- */
+  var client = null, connected = false, brokerIdx = 0, connectTimer = null;
+  var statusEl = $('chat-status');
+  function setStatus(text, on) {
+    statusEl.innerHTML = '';
+    var dot = document.createElement('span');
+    dot.className = 'status-dot ' + (on ? 'on' : 'off');
+    dot.setAttribute('aria-hidden', 'true');
+    statusEl.appendChild(dot);
+    statusEl.appendChild(document.createTextNode(' ' + text));
+  }
+  function pub(topic, obj) {
+    if (client && connected) client.publish(BASE + topic, JSON.stringify(obj), { qos: 0 });
+  }
+
+  function loadMqtt(i) {
+    if (window.mqtt) return connect();
+    if (i >= CDN.length) {
+      setStatus('Chat library could not load. Check your internet and refresh.', false);
+      system(groupLog, 'Chat is unavailable right now (library failed to load). Please refresh the page.');
+      return;
+    }
+    var s = document.createElement('script');
+    s.src = CDN[i];
+    s.onload = function () { connect(); };
+    s.onerror = function () { loadMqtt(i + 1); };
+    document.head.appendChild(s);
+  }
+
+  function connect() {
+    if (!window.mqtt) return;
+    var url = BROKERS[brokerIdx];
+    setStatus('Connecting to chat relay…', false);
+    client = window.mqtt.connect(url, {
+      clientId: 'ass-web-' + myId + '-' + rand(4),
+      clean: true, connectTimeout: 8000, reconnectPeriod: 4000, keepalive: 30
+    });
+    clearTimeout(connectTimer);
+    connectTimer = setTimeout(function () {
+      if (!connected && brokerIdx < BROKERS.length - 1) {
+        brokerIdx++;
+        try { client.end(true); } catch (e) {}
+        connect();
+      } else if (!connected) {
+        setStatus('Could not reach the chat relay. Please refresh or try later.', false);
+        system(groupLog, 'Connection failed. The free chat relay may be busy — please refresh in a minute.');
+      }
+    }, 9000);
+
+    client.on('connect', function () {
+      connected = true;
+      clearTimeout(connectTimer);
+      setStatus('Connected — be kind, share nothing personal.', true);
+      client.subscribe([BASE + 'group/msg', BASE + 'group/presence', BASE + 'group/typing', BASE + 'group/ping',
+        BASE + 'stranger/lobby', BASE + 'stranger/inbox/' + myId]);
+      announcePresence();
+      pub('group/ping', { from: myId });
+      system(groupLog, 'Assalamu alaikum! You joined the community group chat as ' + nick + '.');
+      if (stranger.state === 'waiting') announceWaiting();
+    });
+    client.on('reconnect', function () { setStatus('Reconnecting…', false); });
+    client.on('offline', function () { connected = false; setStatus('Offline — trying to reconnect…', false); });
+    client.on('error', function () { /* handled by timeout / reconnect */ });
+    client.on('message', onMessage);
+  }
+
+  function onMessage(topic, payload) {
+    var msg;
+    try { msg = JSON.parse(payload.toString()); } catch (e) { return; }
+    if (!msg || typeof msg !== 'object') return;
+    var t = topic.slice(BASE.length);
+
+    if (t === 'group/msg') {
+      if (blocked.indexOf(msg.from) >= 0) return;
+      addMsg(groupLog, msg.nick, msg.text, msg.ts, msg.from === myId);
+    } else if (t === 'group/presence') {
+      if (msg.from && msg.from !== myId) { presence[msg.from] = Date.now(); updateOnline(); }
+    } else if (t === 'group/ping') {
+      if (msg.from !== myId) announcePresence();
+    } else if (t === 'group/typing') {
+      if (msg.from !== myId) showTyping($('group-typing'), msg);
+    } else if (t === 'stranger/lobby') {
+      onLobby(msg);
+    } else if (t === 'stranger/inbox/' + myId) {
+      onInbox(msg);
+    } else if (stranger.room && t === 'stranger/room/' + stranger.room + '/msg') {
+      if (msg.from === myId || blocked.indexOf(msg.from) >= 0) return;
+      stranger.lastSeen = Date.now();
+      addMsg(strangerLog, msg.nick, msg.text, msg.ts, false);
+    } else if (stranger.room && t === 'stranger/room/' + stranger.room + '/typing') {
+      if (msg.from !== myId) { stranger.lastSeen = Date.now(); showTyping($('stranger-typing'), msg); }
+    } else if (stranger.room && t === 'stranger/room/' + stranger.room + '/presence') {
+      if (msg.from !== myId) stranger.lastSeen = Date.now();
+    } else if (stranger.room && t === 'stranger/room/' + stranger.room + '/bye') {
+      if (msg.from !== myId) partnerLeft('Your partner left the chat.');
+    }
+  }
+
+  /* ---------- Typing indicator ---------- */
+  var typingTimers = {};
+  function showTyping(el, msg) {
+    el.textContent = msg.typing ? (cleanNick(msg.nick) + ' is typing…') : '';
+    clearTimeout(typingTimers[el.id]);
+    if (msg.typing) typingTimers[el.id] = setTimeout(function () { el.textContent = ''; }, 3500);
+  }
+  function wireTyping(input, topicFn) {
+    var last = 0, stopTimer = null;
+    input.addEventListener('input', function () {
+      var topic = topicFn(); if (!topic) return;
+      var now = Date.now();
+      if (now - last > 2000) { last = now; pub(topic, { from: myId, nick: nick, typing: true }); }
+      clearTimeout(stopTimer);
+      stopTimer = setTimeout(function () { pub(topic, { from: myId, nick: nick, typing: false }); }, 2500);
+    });
+  }
+
+  /* ---------- Group chat ---------- */
+  var presence = {};
+  function announcePresence() { pub('group/presence', { from: myId, nick: nick, ts: Date.now() }); }
+  function updateOnline() {
+    var now = Date.now(), n = 1;
+    Object.keys(presence).forEach(function (id) {
+      if (now - presence[id] < 45000) n++; else delete presence[id];
+    });
+    $('group-online').textContent = 'Online: about ' + n;
+  }
+  setInterval(function () { announcePresence(); updateOnline(); }, 15000);
+
+  $('group-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = $('group-input'), text = clean(input.value.trim());
+    if (!text) return;
+    if (!connected) { system(groupLog, 'Not connected yet — please wait a moment.'); return; }
+    if (!rateOk(groupLog)) return;
+    pub('group/msg', { from: myId, nick: nick, text: text, ts: Date.now() });
+    pub('group/typing', { from: myId, nick: nick, typing: false });
+    input.value = '';
+  });
+  wireTyping($('group-input'), function () { return 'group/typing'; });
+
+  $('group-report').addEventListener('click', function () {
+    var lines = Array.prototype.slice.call(groupLog.querySelectorAll('.chat-line')).slice(-10)
+      .map(function (el) { return el.textContent; });
+    try {
+      var reports = JSON.parse(localStorage.getItem('ass-chat-reports') || '[]');
+      reports.push({ at: new Date().toISOString(), where: 'group', lines: lines });
+      localStorage.setItem('ass-chat-reports', JSON.stringify(reports.slice(-20)));
+    } catch (e) {}
+    system(groupLog, 'Report saved on this device. If someone is abusive, please leave the chat and do not share anything personal. Jazakumullah khairan.');
+  });
+
+  /* ---------- Stranger chat 1-to-1 ---------- */
+  var stranger = { state: 'idle', room: null, partner: null, partnerNick: '', lastSeen: 0, ignoreUntil: {} };
+  var lobbyTimer = null, inviteTimer = null, roomTimer = null;
+
+  function setStrangerUI() {
+    var st = stranger.state;
+    $('stranger-state').textContent =
+      st === 'waiting' ? 'Searching for a partner…' :
+      st === 'connecting' ? 'Partner found — connecting…' :
+      st === 'chatting' ? 'Chatting with ' + stranger.partnerNick :
+      'Not connected';
+    $('stranger-input').disabled = st !== 'chatting';
+    $('stranger-send').disabled = st !== 'chatting';
+    $('stranger-start').disabled = st !== 'idle';
+    $('stranger-next').disabled = st === 'idle';
+    $('stranger-end').disabled = st === 'idle';
+    $('stranger-report').disabled = st !== 'chatting';
+    if (st === 'chatting') $('stranger-input').focus();
+  }
+  function announceWaiting() {
+    pub('stranger/lobby', { from: myId, nick: nick, state: 'waiting', ts: Date.now() });
+  }
+  function startSearch() {
+    if (!connected) { system(strangerLog, 'Not connected yet — please wait a moment, then press Start.'); return; }
+    leaveRoom(false);
+    stranger.state = 'waiting'; stranger.partner = null; stranger.room = null;
+    setStrangerUI();
+    system(strangerLog, 'Searching for a partner…');
+    announceWaiting();
+    clearInterval(lobbyTimer);
+    lobbyTimer = setInterval(function () { if (stranger.state === 'waiting') announceWaiting(); }, 4000);
+  }
+  function leaveRoom(notify) {
+    if (stranger.room) {
+      if (notify) pub('stranger/room/' + stranger.room + '/bye', { from: myId });
+      if (client) client.unsubscribe([
+        BASE + 'stranger/room/' + stranger.room + '/msg',
+        BASE + 'stranger/room/' + stranger.room + '/typing',
+        BASE + 'stranger/room/' + stranger.room + '/presence',
+        BASE + 'stranger/room/' + stranger.room + '/bye']);
+    }
+    clearInterval(roomTimer); clearTimeout(inviteTimer);
+    stranger.room = null; stranger.partner = null;
+    $('stranger-typing').textContent = '';
+  }
+  function joinRoom(room, partner, partnerNick) {
+    stranger.room = room; stranger.partner = partner;
+    stranger.partnerNick = cleanNick(partnerNick);
+    stranger.state = 'chatting'; stranger.lastSeen = Date.now();
+    clearInterval(lobbyTimer); clearTimeout(inviteTimer);
+    client.subscribe([
+      BASE + 'stranger/room/' + room + '/msg',
+      BASE + 'stranger/room/' + room + '/typing',
+      BASE + 'stranger/room/' + room + '/presence',
+      BASE + 'stranger/room/' + room + '/bye']);
+    pub('stranger/room/' + room + '/presence', { from: myId, nick: nick });
+    clearInterval(roomTimer);
+    roomTimer = setInterval(function () {
+      if (stranger.state !== 'chatting') return;
+      pub('stranger/room/' + stranger.room + '/presence', { from: myId, nick: nick });
+      if (Date.now() - stranger.lastSeen > 45000) partnerLeft('Your partner seems to have disconnected.');
+    }, 15000);
+    setStrangerUI();
+    system(strangerLog, 'You are now chatting with ' + stranger.partnerNick + '. Say salam and be kind. Press Next for a new partner.');
+  }
+  function partnerLeft(text) {
+    if (stranger.state !== 'chatting') return;
+    leaveRoom(false);
+    stranger.state = 'idle';
+    setStrangerUI();
+    system(strangerLog, text + ' Press Start to find a new partner.');
+  }
+
+  /* Matchmaking: the smaller client ID invites, the larger accepts — avoids double pairing. */
+  function onLobby(msg) {
+    if (stranger.state !== 'waiting' || !msg.from || msg.from === myId) return;
+    if (msg.state !== 'waiting' || blocked.indexOf(msg.from) >= 0) return;
+    if (stranger.ignoreUntil[msg.from] && Date.now() < stranger.ignoreUntil[msg.from]) return;
+    if (myId > msg.from) return; // partner will invite us
+    var room = rand(16);
+    stranger.state = 'connecting';
+    stranger.pendingRoom = room; stranger.pendingPartner = msg.from;
+    setStrangerUI();
+    pub('stranger/inbox/' + msg.from, { type: 'invite', from: myId, nick: nick, room: room });
+    clearTimeout(inviteTimer);
+    inviteTimer = setTimeout(function () {
+      if (stranger.state === 'connecting') {
+        stranger.ignoreUntil[stranger.pendingPartner] = Date.now() + 30000;
+        stranger.state = 'waiting'; setStrangerUI(); announceWaiting();
+      }
+    }, 10000);
+  }
+  function onInbox(msg) {
+    if (msg.type === 'invite') {
+      if (stranger.state !== 'waiting' || blocked.indexOf(msg.from) >= 0) {
+        pub('stranger/inbox/' + msg.from, { type: 'decline', from: myId });
+        return;
+      }
+      pub('stranger/inbox/' + msg.from, { type: 'accept', from: myId, nick: nick, room: msg.room });
+      joinRoom(msg.room, msg.from, msg.nick);
+    } else if (msg.type === 'accept') {
+      if (stranger.state === 'connecting' && msg.room === stranger.pendingRoom) {
+        joinRoom(msg.room, msg.from, msg.nick);
+      }
+    } else if (msg.type === 'decline') {
+      if (stranger.state === 'connecting' && msg.from === stranger.pendingPartner) {
+        clearTimeout(inviteTimer);
+        stranger.ignoreUntil[msg.from] = Date.now() + 30000;
+        stranger.state = 'waiting'; setStrangerUI(); announceWaiting();
+      }
+    }
+  }
+
+  $('stranger-start').addEventListener('click', startSearch);
+  $('stranger-next').addEventListener('click', function () {
+    leaveRoom(true);
+    system(strangerLog, 'Looking for a new partner…');
+    startSearch();
+  });
+  $('stranger-end').addEventListener('click', function () {
+    leaveRoom(true);
+    clearInterval(lobbyTimer);
+    stranger.state = 'idle'; setStrangerUI();
+    system(strangerLog, 'Chat ended. Press Start whenever you want to chat again.');
+  });
+  $('stranger-report').addEventListener('click', function () {
+    if (stranger.partner) block(stranger.partner);
+    try {
+      var reports = JSON.parse(localStorage.getItem('ass-chat-reports') || '[]');
+      reports.push({ at: new Date().toISOString(), where: 'stranger', partner: stranger.partner });
+      localStorage.setItem('ass-chat-reports', JSON.stringify(reports.slice(-20)));
+    } catch (e) {}
+    leaveRoom(true);
+    clearInterval(lobbyTimer);
+    stranger.state = 'idle'; setStrangerUI();
+    system(strangerLog, 'Reported and blocked on this device. You have been disconnected. Stay safe and share nothing personal.');
+  });
+  $('stranger-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var input = $('stranger-input'), text = clean(input.value.trim());
+    if (!text || stranger.state !== 'chatting') return;
+    if (!rateOk(strangerLog)) return;
+    var msg = { from: myId, nick: nick, text: text, ts: Date.now() };
+    pub('stranger/room/' + stranger.room + '/msg', msg);
+    addMsg(strangerLog, nick, text, msg.ts, true);
+    pub('stranger/room/' + stranger.room + '/typing', { from: myId, nick: nick, typing: false });
+    input.value = '';
+  });
+  wireTyping($('stranger-input'), function () {
+    return stranger.state === 'chatting' ? 'stranger/room/' + stranger.room + '/typing' : null;
+  });
+
+  window.addEventListener('beforeunload', function () {
+    if (stranger.room) pub('stranger/room/' + stranger.room + '/bye', { from: myId });
+  });
+
+  setStrangerUI();
+  system(strangerLog, 'Press Start and we will match you randomly with one other visitor. Anonymous, text only.');
+  loadMqtt(0);
+})();

@@ -64,6 +64,12 @@ function assistantReply(input) {
     return false;
   }
 
+  if (has('tasbih', 'adhkar', 'dhikr', 'qibla', 'hijri', 'ramadan', 'zakat', 'quiz', 'baby name', 'name meaning', 'dua')) {
+    return 'Islamic Tools page: islamic.html — tasbih counter, morning/evening adhkar, Qibla compass, Hijri calendar, Ramadan countdown, zakat calculator, Islamic quiz, baby name meanings and duas with references.';
+  }
+  if (has('result', 'emergency', '999', 'blood', 'train', 'bus ticket', 'nid', 'passport', 'licence', 'license', 'gold price', 'dollar', 'cgpa', 'gsm', 'yarn', 'textile calculator', 'poll', 'guestbook', 'dictionary', 'scholarship', 'admission')) {
+    return 'Bangladesh Services & Student Zone: services.html — SSC/HSC results, emergency numbers, blood donors, tickets, NID/passport, textile & CGPA calculators, poll, guestbook, quote cards and dictionary.';
+  }
   if (has('prayer', 'salah', 'salat', 'namaz', 'fajr', 'maghrib', 'isha', 'dhuhr', 'asr')) {
     return 'Prayer times for any city in the world are on the home page: index.html#prayer-times — search your city or use your location. It shows Fajr, Dhuhr, Asr, Maghrib and Isha, with the next prayer highlighted.';
   }
@@ -113,7 +119,7 @@ function assistantReply(input) {
     return 'You can generate a free image further down this page in the AI Image Generation section — try an Islamic geometric pattern, nature, mosque architecture or calligraphy art prompt (no people or faces, please).';
   }
   if (has('translate', 'translation', 'bangla', 'english to')) {
-    return 'Use the AI Translation tool on this page — it translates English, Bangla, Arabic, Urdu and Hindi using the free MyMemory service.';
+    return 'Use the AI Translation tool on this page: ai.html#translation — Bangla and English first, plus 100+ languages, auto-detect and a quick Bangla-English swap.';
   }
   if (has('summar', 'shorten')) {
     return 'Use the AI Summarizer on this page — paste a long text and it picks the most important sentences (3, 5 or 8) right in your browser.';
@@ -336,9 +342,29 @@ if (typeof document !== 'undefined') {
              '&tl=' + encodeURIComponent(to) + '&text=' + encodeURIComponent(text) + '&op=translate';
     }
     if (trBtn) {
+      function syncGoogle() { $('tr-google').href = googleTranslateUrl(); }
+      ['tr-from', 'tr-to', 'tr-input'].forEach(function (id) {
+        $(id).addEventListener('change', syncGoogle);
+        $(id).addEventListener('input', syncGoogle);
+      });
+      var quick = $('tr-quick');
+      if (quick) quick.addEventListener('click', function () {
+        var from = $('tr-from'), to = $('tr-to');
+        if (from.value === 'bn' && to.value === 'en') { from.value = 'en'; to.value = 'bn'; }
+        else { from.value = 'bn'; to.value = 'en'; }
+        var input = $('tr-input');
+        if (trOut.textContent && trOut.getAttribute('data-result') === '1') {
+          input.value = trOut.textContent;
+          trOut.textContent = '';
+          trOut.removeAttribute('data-result');
+        }
+        syncGoogle();
+      });
       $('tr-swap').addEventListener('click', function () {
         var from = $('tr-from'), to = $('tr-to'), tmp = from.value;
-        from.value = to.value; to.value = tmp;
+        from.value = to.value;
+        to.value = tmp === 'auto' ? (from.value === 'bn' ? 'en' : 'bn') : tmp;
+        syncGoogle();
         var input = $('tr-input');
         if (trOut.textContent && trOut.getAttribute('data-result') === '1') {
           input.value = trOut.textContent;
@@ -357,8 +383,9 @@ if (typeof document !== 'undefined') {
         trBtn.disabled = true;
         trOut.removeAttribute('data-result');
         trOut.textContent = 'Translating…';
+        var pair = (from === 'auto' ? 'autodetect' : from) + '|' + to;
         var url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) +
-                  '&langpair=' + encodeURIComponent(from + '|' + to);
+                  '&langpair=' + encodeURIComponent(pair);
         fetch(url).then(function (r) {
           if (!r.ok) throw new Error('HTTP ' + r.status);
           return r.json();

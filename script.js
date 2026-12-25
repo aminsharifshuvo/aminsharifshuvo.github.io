@@ -279,7 +279,8 @@
     document.querySelectorAll(".gallery-card").forEach(function (card) {
       card.addEventListener("click", function () {
         var svg = card.querySelector("svg");
-        lbArt.innerHTML = svg ? svg.outerHTML : "";
+        var img = card.querySelector("img");
+        lbArt.innerHTML = svg ? svg.outerHTML : (img ? '<img src="' + img.getAttribute("src") + '" alt="' + (img.getAttribute("alt") || "") + '">' : "");
         lbCap.textContent = card.getAttribute("data-caption") || "";
         lightbox.showModal();
       });
