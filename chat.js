@@ -32,6 +32,7 @@
   }
   var myId = 'u' + rand(12);
   var db = null, connected = false, everConnected = false;
+  var reconnectTimer = null, statusConnected = false, presenceArmed = false, rawConnected = false;
 
   var BAD = ['fuck', 'fucking', 'fucker', 'shit', 'bitch', 'bastard', 'asshole', 'dick', 'pussy',
     'cunt', 'whore', 'slut', 'nigger', 'nigga', 'faggot', 'motherfucker', 'porn', 'sex chat',
@@ -169,15 +170,34 @@
     }
     setStatus('Connecting…', false);
     db.ref('.info/connected').on('value', function (snap) {
-      connected = snap.val() === true;
-      if (connected) {
+      if (snap.val() === true) {
+        // Cancel any pending "reconnecting" notice: brief flaps stay invisible.
+        if (reconnectTimer) { clearTimeout(reconnectTimer); reconnectTimer = null; }
+        var wasRawConnected = rawConnected;
+        rawConnected = true;
+        connected = true;
         var first = !everConnected; everConnected = true;
-        setStatus('Connected — be kind, share nothing personal.', true);
-        writePresence();
+        if (!statusConnected) {
+          setStatus('Connected — be kind, share nothing personal.', true);
+          statusConnected = true;
+        }
+        // Re-arm presence only on a real (re)connect, not on every flap.
+        if (first || !wasRawConnected) { presenceArmed = false; writePresence(); }
         if (first) system(groupLog, 'Assalamu alaikum! You joined the community group chat as ' + nick + '.');
         if (stranger.state === 'waiting') writeQueue('waiting');
       } else if (everConnected) {
-        setStatus('Connection lost — reconnecting…', false);
+        rawConnected = false;
+        if (reconnectTimer) return;
+        // Debounce: Firebase often reports false for a second or two while
+        // the socket recovers. Keep UI + sends untouched during the grace
+        // period; only show Reconnecting if still down after 8 seconds.
+        reconnectTimer = setTimeout(function () {
+          reconnectTimer = null;
+          connected = false;
+          statusConnected = false;
+          presenceArmed = false;
+          setStatus('Connection lost — reconnecting…', false);
+        }, 8000);
       }
     });
     listenGroup(); listenPresence(); listenTyping(); listenQueue();
@@ -187,8 +207,16 @@
   function writePresence() {
     if (!db) return;
     var ref = db.ref('presence/' + myId);
-    ref.onDisconnect().remove();
-    ref.set({ name: nick, ts: Date.now() });
+    if (!presenceArmed) {
+      // Register onDisconnect once per connection; re-registering it on
+      // every heartbeat can churn the socket and look like a disconnect.
+      presenceArmed = true;
+      ref.onDisconnect().remove();
+      ref.set({ name: nick, ts: Date.now() });
+    } else {
+      // Heartbeat: lightweight in-place update only.
+      ref.update({ name: nick, ts: Date.now() });
+    }
   }
   function listenPresence() {
     db.ref('presence').on('value', function (snap) {
