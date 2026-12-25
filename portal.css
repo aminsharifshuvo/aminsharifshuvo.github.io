@@ -128,8 +128,8 @@ button.chip,a.chip{font:inherit;cursor:pointer}
 }
 
 /* ---------- Hero / About AS monogram (no personal photo) ---------- */
-.hero-portrait{width:min(210px,52vw);margin:1.4rem auto .4rem;padding:6px;border-radius:999px 999px 26px 26px;background:linear-gradient(160deg,var(--gold-3),var(--gold) 55%,#8a6d14);box-shadow:0 24px 54px rgba(0,0,0,.5),0 0 0 1px rgba(244,226,160,.5),0 0 44px rgba(201,162,39,.35)}
-.hero-portrait svg{display:block;width:100%;aspect-ratio:3/4;border-radius:999px 999px 21px 21px;border:2px solid rgba(4,21,15,.55)}
+.hero-portrait{width:min(210px,52vw);margin:1.4rem auto 1.3rem;padding:6px;border-radius:999px 999px 26px 26px;background:linear-gradient(160deg,var(--gold-3),var(--gold) 55%,#8a6d14);box-shadow:0 24px 54px rgba(0,0,0,.5),0 0 0 1px rgba(244,226,160,.5),0 0 44px rgba(201,162,39,.35)}
+.hero-portrait svg{display:block;width:100%;height:auto;aspect-ratio:300/330;border-radius:999px 999px 21px 21px;border:2px solid rgba(4,21,15,.55)}
 .about-monogram{width:min(220px,70%);margin:0 auto 1.2rem}.about-monogram svg{display:block;width:100%;aspect-ratio:3/4;border-radius:999px 999px 22px 22px;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(201,162,39,.18),0 16px 36px rgba(0,0,0,.45)}
 .stat-card a#active-now{color:var(--gold-2);font-weight:800;font-size:1.05rem;text-decoration:underline;text-underline-offset:4px}
 .stat-card a#active-now:hover{color:#fff}
