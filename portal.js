@@ -165,7 +165,6 @@
     { title: "About Me", url: "index.html#about", desc: "About Amin Sharif Shuvo", keys: "about profile biography textile diu" },
     { title: "My CV", url: "index.html#cv", desc: "Curriculum vitae and PDF download", keys: "cv resume curriculum vitae download pdf" },
     { title: "Projects", url: "index.html#projects", desc: "SALAF LENS and my channels", keys: "projects salaf lens channels dawah" },
-    { title: "Gallery", url: "index.html#gallery", desc: "Artwork gallery", keys: "gallery art pictures images" },
     { title: "Updates & Exams", url: "index.html#updates", desc: "Exam dates, courses and halaqa updates", keys: "updates exams ssc hsc course halaqa" },
     { title: "Contact", url: "index.html#contact", desc: "Send me a message", keys: "contact message email whatsapp" },
     { title: "Telegram — SALAF LENS", url: "https://t.me/salaflens", desc: "Daily Qur'an and hadith on Telegram", keys: "telegram salaflens channel bot" }

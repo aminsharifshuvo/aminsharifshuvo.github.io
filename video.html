@@ -25,6 +25,7 @@
 <script>(function(){try{var t=localStorage.getItem('ass-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="portal.css">
+<link rel="stylesheet" href="features.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -49,6 +50,9 @@
       <a href="services.html">Services</a>
       <a href="pets.html">Pets</a>
       <a href="index.html#cv">CV</a>
+      <a href="blog.html">Blog</a>
+      <a href="conference.html">Conference</a>
+      <a href="index.html#downloads">Downloads</a>
       <a href="index.html#contact">Contact</a>
       <a class="tg" href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram</a>
     </nav>
@@ -66,16 +70,21 @@
 </section>
 <section class="block"><div class="wrap">
   <div class="sec-head reveal"><div class="kicker">All My Videos</div><h2>All My Videos</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Every video from all three of my channels is here — each player holds that channel's full uploads playlist, watchable without leaving my website.</p></div>
-  <div class="channel-list">
-    <article class="card channel channel-wide reveal">
+  <div class="video-tools"><input id="video-search" type="search" placeholder="Search videos or topics…">
+<button class="chip active" type="button" data-video-filter="all">All</button>
+<button class="chip" type="button" data-video-filter="hadith">Hadith</button>
+<button class="chip" type="button" data-video-filter="manners">Manners</button>
+<button class="chip" type="button" data-video-filter="nature">Nature</button></div>
+<p id="video-empty" style="display:none;text-align:center">No matching channel. Try another word.</p><div class="channel-list">
+    <article class="card channel channel-wide reveal" data-video-card data-cat="hadith">
       <div class="head"><div class="avatar" aria-hidden="true">A</div><div><h3>AMIN SHARIF</h3><div class="handle">@aminsharifshuvo</div></div></div>
-      <p>Hadith, verses, duas, Seerah and character — new videos every day.</p><div class="embed-wrap"><iframe src="https://www.youtube.com/embed/videoseries?list=UUsbE6fOwPafyRAKe7xtteYA" title="AMIN SHARIF — All Videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      <p>Hadith, verses, duas, Seerah, character, akhlaq, family, history — new videos every day.</p><div class="embed-wrap"><iframe src="https://www.youtube.com/embed/videoseries?list=UUsbE6fOwPafyRAKe7xtteYA" title="AMIN SHARIF — All Videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <p class="embed-note">This playlist holds every video of the AMIN SHARIF channel — use the player's playlist button to watch them all, and new uploads will appear here too.</p><div class="btnrow"><a class="btn btn-dark btn-sm" href="https://www.youtube.com/@aminsharifshuvo" target="_blank" rel="noopener">Channel</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@aminsharifshuvo/videos" target="_blank" rel="noopener">All Videos</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@aminsharifshuvo/shorts" target="_blank" rel="noopener">Shorts</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@aminsharifshuvo/playlists" target="_blank" rel="noopener">Playlists</a></div></article>
-    <article class="card channel channel-wide reveal">
+    <article class="card channel channel-wide reveal" data-video-card data-cat="manners">
       <div class="head"><div class="avatar" aria-hidden="true">Z</div><div><h3>ZAHIN SHUVO</h3><div class="handle">@zahinshuvo</div></div></div>
       <p>Daily videos on good manners and beautiful conduct.</p><div class="embed-wrap"><iframe src="https://www.youtube.com/embed/videoseries?list=UU7LTuzrnezmRgd2490T2v_Q" title="ZAHIN SHUVO — All Videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <p class="embed-note">This playlist holds every video of the ZAHIN SHUVO channel — use the player's playlist button to watch them all, and new uploads will appear here too.</p><div class="btnrow"><a class="btn btn-dark btn-sm" href="https://www.youtube.com/@zahinshuvo" target="_blank" rel="noopener">Channel</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@zahinshuvo/videos" target="_blank" rel="noopener">All Videos</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@zahinshuvo/shorts" target="_blank" rel="noopener">Shorts</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@zahinshuvo/playlists" target="_blank" rel="noopener">Playlists</a></div></article>
-    <article class="card channel channel-wide reveal">
+    <article class="card channel channel-wide reveal" data-video-card data-cat="nature">
       <div class="head"><div class="avatar" aria-hidden="true">T</div><div><h3>THIS IS SHUVO</h3><div class="handle">@thisisshuvoofficial</div></div></div>
       <p>Videos on tree plantation, the environment and caring for nature.</p><div class="embed-wrap"><iframe src="https://www.youtube.com/embed/videoseries?list=UUxdMFNZLOE1q4R3qfkTtqCA" title="THIS IS SHUVO — All Videos" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <p class="embed-note">This playlist holds every video of the THIS IS SHUVO channel — use the player's playlist button to watch them all, and new uploads will appear here too.</p><div class="btnrow"><a class="btn btn-dark btn-sm" href="https://www.youtube.com/@thisisshuvoofficial" target="_blank" rel="noopener">Channel</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@thisisshuvoofficial/videos" target="_blank" rel="noopener">All Videos</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@thisisshuvoofficial/shorts" target="_blank" rel="noopener">Shorts</a><a class="btn btn-outline btn-sm" href="https://www.youtube.com/@thisisshuvoofficial/playlists" target="_blank" rel="noopener">Playlists</a></div></article>
@@ -127,7 +136,6 @@
       <a href="quran.html">Quran</a>
       <a href="hadith.html">Hadith</a>
       <a href="video.html">Videos</a>
-      <a href="index.html#gallery">Gallery</a>
       <a href="index.html#projects">Projects</a>
       <a href="index.html#about">About Me</a>
       <a href="tools.html">Tools</a>
@@ -153,5 +161,6 @@
 <script src="script.js" defer></script>
 <script src="portal.js" defer></script>
 <script data-goatcounter="https://aminsharifshuvo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script src="features.js" defer></script>
 </body>
 </html>
