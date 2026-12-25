@@ -23,6 +23,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
 <script>(function(){try{var t=localStorage.getItem('ass-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portal.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
@@ -36,12 +37,11 @@
       <a href="quran.html">Quran</a>
       <a href="hadith.html">Hadith</a>
       <a href="video.html">Videos</a>
-      <a href="index.html#gallery">Gallery</a>
-      <a href="index.html#projects">Projects</a>
-      <a href="index.html#about">About</a>
+      <a href="index.html#news">Updates</a>
+      <a href="tools.html">Tools</a>
+      <a href="ai.html">AI Zone</a>
+      <a href="explore.html">Explore</a>
       <a href="index.html#cv">CV</a>
-      <a href="index.html#updates">Updates</a>
-      <a href="index.html#news">News</a>
       <a href="index.html#contact">Contact</a>
       <a class="tg" href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram</a>
     </nav>
@@ -54,6 +54,7 @@
   <div class="hero-in">
     <div class="bismillah arabic anim" lang="ar">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
     <div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div>
+    <div class="hero-portrait anim d1"><img src="amin-sharif-shuvo.jpg" alt="Amin Sharif Shuvo" width="750" height="1000" fetchpriority="high"></div>
     <h1 class="anim d1 hero-name">AMIN SHARIF <span class="gold">SHUVO</span></h1>
     <p class="hero-sub anim d2">Textile Engineering Student • Islamic Content Creator • Dhaka, Bangladesh</p>
     <p class="tagline anim d2">Welcome to my website. I share pure Islamic knowledge in the light of the Qur'an and authentic Sunnah, according to the understanding of the righteous predecessors.</p>
@@ -133,7 +134,7 @@
     <div class="sec-head reveal"><div class="kicker">About Me</div><h2>About Me</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
     <div class="profile reveal">
       <div class="profile-side">
-        <div class="monogram" aria-hidden="true"><span>AS</span></div>
+        <img class="about-photo" src="amin-sharif-shuvo.jpg" alt="Amin Sharif Shuvo" width="750" height="1000" loading="lazy">
         <h3>Amin Sharif Shuvo</h3>
         <p class="profile-name-en">Amin Sharif Shuvo</p>
         <p class="profile-role">Founder & Admin of SALAF LENS</p>
@@ -391,22 +392,24 @@
 
 <section class="block alt" id="news">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">News Updates</div><h2>Latest News — Bangladesh</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Latest headlines from Somoy News, updated automatically. Tap a headline to read the full report on the original website.</p></div>
-    <div class="news-ticker reveal" aria-label="Latest headlines ticker">
-      <span class="news-live"><i aria-hidden="true"></i>Latest</span>
-      <div class="news-ticker-viewport"><div class="news-ticker-track" id="news-ticker"><span>Loading latest headlines…</span></div></div>
+    <div class="sec-head reveal"><div class="kicker">Personal Feed</div><h2>My Latest Updates</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>My own news — latest videos, courses, halaqa, exam dates and website updates, all in one place.</p></div>
+    <div class="news-ticker reveal" aria-label="My latest updates ticker">
+      <span class="news-live"><i aria-hidden="true"></i>Updates</span>
+      <div class="news-ticker-viewport"><div class="news-ticker-track"><a href="video.html">New videos daily on AMIN SHARIF, ZAHIN SHUVO and THIS IS SHUVO</a><a href="index.html#updates">DS Islamic Center halaqa — Friday 25 December, 3:45 pm, Uttara Sector 13</a><a href="index.html#updates">Online Dai Training — 26 December</a><a href="index.html#updates">SSC 2027 exams begin 14 March 2027</a><a href="index.html#updates">HSC 2027 exams begin 6 June 2027</a><a href="https://t.me/salaflens" target="_blank" rel="noopener">Daily Qur'an and hadith on SALAF LENS Telegram</a><a href="index.html#cv">My CV is now on this website — view or download the PDF</a><a href="video.html">New videos daily on AMIN SHARIF, ZAHIN SHUVO and THIS IS SHUVO</a><a href="index.html#updates">DS Islamic Center halaqa — Friday 25 December, 3:45 pm, Uttara Sector 13</a><a href="index.html#updates">Online Dai Training — 26 December</a><a href="index.html#updates">SSC 2027 exams begin 14 March 2027</a><a href="index.html#updates">HSC 2027 exams begin 6 June 2027</a><a href="https://t.me/salaflens" target="_blank" rel="noopener">Daily Qur'an and hadith on SALAF LENS Telegram</a><a href="index.html#cv">My CV is now on this website — view or download the PDF</a></div></div>
     </div>
-    <p class="note" id="news-status" role="status">Loading the latest Somoy News headlines…</p>
-    <div class="news-grid" id="news-grid"></div>
-    <div class="news-fallback" id="news-fallback" hidden>
-      <p>Live headlines could not be loaded right now. You can still read the latest news directly:</p>
+    <div class="news-grid">
+      <article class="news-card reveal"><h3>▶ &nbsp;Latest Videos</h3><p style="color:var(--muted)">New videos every day on my three channels — AMIN SHARIF (hadith and Qur'an), ZAHIN SHUVO (good manners) and THIS IS SHUVO (tree plantation).</p><a class="news-read" href="video.html">Watch Videos →</a></article>
+      <article class="news-card reveal"><h3>۞ &nbsp;Course & Halaqa Updates</h3><p style="color:var(--muted)">DS Islamic Center halaqa every Friday (25 December at 3:45 pm, Sector 13, Uttara) and Online Dai Training on 26 December.</p><a class="news-read" href="#updates">See Updates →</a></article>
+      <article class="news-card reveal"><h3>▤ &nbsp;Bangladesh Exam Updates</h3><p style="color:var(--muted)">SSC 2027 exams begin 14 March 2027 and HSC 2027 begins 6 June 2027 — dates, countdowns and official sources.</p><a class="news-read" href="#updates">Exam Dates →</a></article>
+      <article class="news-card reveal"><h3>☾ &nbsp;SALAF LENS on Telegram</h3><p style="color:var(--muted)">Daily Qur'an verses, authentic hadith and reminders on my Telegram channel, with a bot to ask questions.</p><a class="news-read" href="https://t.me/salaflens" target="_blank" rel="noopener">Open Telegram →</a></article>
+      <article class="news-card reveal"><h3>◆ &nbsp;Website & CV Updates</h3><p style="color:var(--muted)">This website now has a dashboard, universal search, tools, an AI zone and an explore hub. My full CV is here too.</p><a class="news-read" href="#cv">View My CV →</a></article>
+      <article class="news-card reveal"><h3>★ &nbsp;Follow My Work</h3><p style="color:var(--muted)">All my channels and pages in one place — YouTube, Facebook, Instagram, Threads, Pinterest and more.</p><a class="news-read" href="#social">My Social Media →</a></article>
     </div>
     <div class="cta reveal">
-      <a class="btn btn-gold" href="https://somoynews.com.bd/" target="_blank" rel="noopener">Read Somoy News</a>
-      <a class="btn btn-outline" href="https://www.prothomalo.com/" target="_blank" rel="noopener">Prothom Alo</a>
-      <a class="btn btn-outline" href="https://www.thedailystar.net/" target="_blank" rel="noopener">The Daily Star</a>
+      <a class="btn btn-gold" href="video.html">Latest Videos</a>
+      <a class="btn btn-outline" href="https://t.me/salaflens" target="_blank" rel="noopener">SALAF LENS Telegram</a>
+      <a class="btn btn-outline" href="explore.html#news">World News Links</a>
     </div>
-    <p class="note reveal">Headlines and links only — all reports belong to their original publishers.</p>
   </div>
 </section>
 
@@ -439,6 +442,100 @@
       <a class="social-card reveal" href="https://github.com/aminsharifshuvo" target="_blank" rel="noopener" aria-label="GitHub @aminsharifshuvo"><span class="social-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6 3.5 12 8 18M16 6l4.5 6L16 18M13.5 4l-3 16"/></svg></span><span class="social-text"><b>GitHub</b><span class="social-handle">@aminsharifshuvo</span><span class="social-desc">My GitHub profile</span></span><span class="arrow" aria-hidden="true">→</span></a>
       <a class="social-card reveal" href="https://wa.me/8801728590595" target="_blank" rel="noopener" aria-label="WhatsApp chat"><span class="social-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2 2.8 2.4 5 5.2 5.2l1-1.5-2.4-1-1 .8a6.4 6.4 0 0 1-1.7-1.7l.8-1-1-2.4z" fill="currentColor" stroke="none"/></svg></span><span class="social-text"><b>WhatsApp</b><span class="social-handle">Chat with me</span><span class="social-desc">Message me on WhatsApp</span></span><span class="arrow" aria-hidden="true">→</span></a>
       <a class="social-card reveal" href="mailto:aminsharifshuvo@gmail.com" aria-label="Email aminsharifshuvo@gmail.com"><span class="social-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="social-text"><b>Email</b><span class="social-handle">aminsharifshuvo@gmail.com</span><span class="social-desc">Write to me directly</span></span><span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="dashboard">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Your Space</div><h2>Dashboard</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Your recent pages, favourite websites, updates and visitor numbers — saved only in your own browser.</p></div>
+    <div class="dash-grid">
+      <article class="tool-card reveal">
+        <h3><span class="ic" aria-hidden="true">◷</span>Recently Visited</h3>
+        <ul class="dash-list" id="history-list"><li class="dash-empty">Pages you visit on this site will appear here.</li></ul>
+        <div class="btn-row"><button class="btn btn-outline btn-sm" type="button" id="history-clear">Clear History</button></div>
+      </article>
+      <article class="tool-card reveal">
+        <h3><span class="ic" aria-hidden="true">★</span>Favourite Websites</h3>
+        <ul class="dash-list" id="fav-list"></ul>
+        <form id="fav-form" class="field" aria-label="Add a favourite website">
+          <label for="fav-name">Website name</label>
+          <input class="input" id="fav-name" type="text" placeholder="e.g. My University" autocomplete="off" required>
+          <label for="fav-url">Website address (URL)</label>
+          <input class="input" id="fav-url" type="text" placeholder="e.g. example.com" autocomplete="off" required>
+          <div class="btn-row"><button class="btn btn-dark btn-sm" type="submit">Add Favourite</button></div>
+        </form>
+      </article>
+      <article class="tool-card reveal">
+        <h3><span class="ic" aria-hidden="true">◉</span>Notifications</h3>
+        <ul class="dash-list">
+          <li class="notif-item"><span class="when">25 Dec</span><span class="grow"><b>DS Islamic Center Halaqa</b><small>Friday 25 December, 3:45 pm — Sector 13, Uttara</small></span></li>
+          <li class="notif-item"><span class="when">26 Dec</span><span class="grow"><b>Online Dai Training</b><small>26 December — online dawah training session</small></span></li>
+          <li class="notif-item"><span class="when">14 Mar</span><span class="grow"><b>SSC 2027</b><small>Exams begin 14 March 2027</small></span></li>
+          <li class="notif-item"><span class="when">6 Jun</span><span class="grow"><b>HSC 2027</b><small>Exams begin 6 June 2027</small></span></li>
+        </ul>
+        <div class="btn-row"><button class="btn btn-dark btn-sm" type="button" id="notif-enable">Enable Notifications</button></div>
+        <p id="notif-status" role="status">Browser notifications work while this site is open.</p>
+      </article>
+      <article class="tool-card reveal">
+        <h3><span class="ic" aria-hidden="true">◎</span>Visitors</h3>
+        <div class="stat-grid">
+          <div class="stat-card"><b><span id="visitor-count">—</span></b><span>Total Visitors</span></div>
+          <div class="stat-card"><b><a id="active-now" href="https://aminsharifshuvo.goatcounter.com/" target="_blank" rel="noopener">View live stats</a></b><span>Active visitors, live</span></div>
+        </div>
+        <p>Counted privately with GoatCounter — no cookies, no tracking across sites.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="block" id="search">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">One Box, Everywhere</div><h2>Universal Search</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Search this website, the news, products, AI assistants or the whole web — from one place.</p></div>
+    <div class="uni-search reveal">
+      <div class="tabs" role="tablist" aria-label="Search type">
+        <button class="tab-btn active" type="button" role="tab" aria-selected="true" data-search-tab="website">Website</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-search-tab="news">News</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-search-tab="product">Product</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-search-tab="ai">AI</button>
+        <button class="tab-btn" type="button" role="tab" aria-selected="false" data-search-tab="web">Web</button>
+      </div>
+      <form class="search" id="uni-search-form" role="search">
+        <label class="sr-only" for="uni-search-input">Universal search</label>
+        <input id="uni-search-input" type="search" placeholder="Type anything — a page, a topic, a product…" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <div class="search-results" id="uni-search-results" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="categories">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Explore More</div><h2>Categories</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Eighteen useful corners of the internet, gathered in one place.</p></div>
+    <div class="cat-grid">
+      <a class="cat-card reveal" href="explore.html#islamic"><span class="ic" aria-hidden="true">۞</span><b>Islamic</b><span>Qur'an, hadith and prayer</span></a>
+      <a class="cat-card reveal" href="explore.html#news"><span class="ic" aria-hidden="true">◉</span><b>News</b><span>Bangladesh and world headlines</span></a>
+      <a class="cat-card reveal" href="explore.html#business"><span class="ic" aria-hidden="true">◆</span><b>Business</b><span>Ideas and growth resources</span></a>
+      <a class="cat-card reveal" href="explore.html#finance"><span class="ic" aria-hidden="true">৳</span><b>Finance</b><span>Budgeting and currency</span></a>
+      <a class="cat-card reveal" href="explore.html#shopping"><span class="ic" aria-hidden="true">▣</span><b>Shopping</b><span>Compare prices before you buy</span></a>
+      <a class="cat-card reveal" href="explore.html#jobs"><span class="ic" aria-hidden="true">▤</span><b>Jobs</b><span>Bangladesh job portals</span></a>
+      <a class="cat-card reveal" href="explore.html#freelancing"><span class="ic" aria-hidden="true">✦</span><b>Freelancing</b><span>Fiverr, Upwork and tips</span></a>
+      <a class="cat-card reveal" href="explore.html#travel"><span class="ic" aria-hidden="true">✈</span><b>Travel</b><span>Beautiful places in Bangladesh</span></a>
+      <a class="cat-card reveal" href="explore.html#health"><span class="ic" aria-hidden="true">♥</span><b>Health</b><span>BMI checker and WHO guidance</span></a>
+      <a class="cat-card reveal" href="explore.html#food"><span class="ic" aria-hidden="true">❋</span><b>Food</b><span>Recipes and healthy eating</span></a>
+      <a class="cat-card reveal" href="explore.html#entertainment"><span class="ic" aria-hidden="true">☰</span><b>Entertainment</b><span>Beneficial books to read</span></a>
+      <a class="cat-card reveal" href="explore.html#sports"><span class="ic" aria-hidden="true">◎</span><b>Sports</b><span>Live cricket and sport</span></a>
+      <a class="cat-card reveal" href="explore.html#weather"><span class="ic" aria-hidden="true">☀</span><b>Weather</b><span>Live Dhaka forecast</span></a>
+      <a class="cat-card reveal" href="explore.html#productivity"><span class="ic" aria-hidden="true">◷</span><b>Productivity</b><span>Pomodoro, to-do and notes</span></a>
+      <a class="cat-card reveal" href="explore.html#developer"><span class="ic" aria-hidden="true">⌘</span><b>Developer</b><span>Coding tools and references</span></a>
+      <a class="cat-card reveal" href="explore.html#design"><span class="ic" aria-hidden="true">✎</span><b>Design</b><span>Colours, fonts and Canva</span></a>
+      <a class="cat-card reveal" href="explore.html#downloads"><span class="ic" aria-hidden="true">↓</span><b>Downloads</b><span>CV and useful resources</span></a>
+      <a class="cat-card reveal" href="explore.html#community"><span class="ic" aria-hidden="true">☾</span><b>Community</b><span>Telegram and DS Islamic Center</span></a>
+    </div>
+    <div class="weather-card reveal" style="margin-top:1.4rem">
+      <h3>Dhaka Weather — Live</h3>
+      <div data-weather="0" aria-live="polite"><p class="weather-meta">Loading live weather for Dhaka…</p></div>
     </div>
   </div>
 </section>
@@ -509,6 +606,10 @@
       <a href="index.html#projects">Projects</a>
       <a href="index.html#about">About Me</a>
       <a href="index.html#cv">My CV</a>
+      <a href="tools.html">Tools</a>
+      <a href="ai.html">AI Zone</a>
+      <a href="explore.html">Explore</a>
+      <a href="index.html#news">Updates</a>
     </nav>
     <nav aria-label="Footer links">
       <h4>Connect</h4>
@@ -524,5 +625,7 @@
 <a class="wa-float" href="https://wa.me/8801728590595" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2 2.8 2.4 5 5.2 5.2l1-1.5-2.4-1-1 .8a6.4 6.4 0 0 1-1.7-1.7l.8-1-1-2.4z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
 <button class="to-top" type="button" aria-label="Back to top">↑</button>
 <script src="script.js" defer></script>
+<script src="portal.js" defer></script>
+<script data-goatcounter="https://aminsharifshuvo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

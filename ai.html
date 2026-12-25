@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Zone — Amin Sharif Shuvo</title>
+<meta name="description" content="Free AI tools on this website: Site Assistant, writing template generator, English–Bangla translation, text summarizer and AI image generation — Amin Sharif Shuvo.">
+<meta name="theme-color" content="#06231c">
+<meta name="author" content="Amin Sharif Shuvo">
+<link rel="canonical" href="https://aminsharifshuvo.github.io/ai.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amin Sharif Shuvo">
+<meta property="og:title" content="AI Zone — Amin Sharif Shuvo">
+<meta property="og:description" content="Free basic AI tools on-site — Site Assistant, writing templates, translation, summarizer and image generation — plus links to full AI services.">
+<meta property="og:url" content="https://aminsharifshuvo.github.io/ai.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Zone — Amin Sharif Shuvo">
+<meta name="twitter:description" content="Free basic AI tools on-site, plus links to full AI services.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('ass-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="portal.css">
+<style>
+/* AI Zone page-specific styles (work even before portal.css loads) */
+.ai-panel{max-width:920px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:2rem;text-align:left}
+@media(max-width:620px){.ai-panel{padding:1.4rem 1.1rem}}
+.ai-honest{border-left:4px solid var(--gold);background:rgba(201,162,39,.1);border-radius:0 12px 12px 0;padding:.8rem 1rem;color:var(--muted);font-size:.95rem;margin-bottom:1.4rem}
+.ai-honest b{color:var(--heading)}
+.ai-field{display:grid;gap:.4rem;font-weight:700;color:var(--heading);margin-bottom:1.1rem}
+.ai-field input,.ai-field textarea,.ai-field select{font:inherit;font-weight:400;color:var(--ink);background:var(--surface-2,#fff);border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;width:100%}
+.ai-field input:focus,.ai-field textarea:focus,.ai-field select:focus{outline:3px solid rgba(201,162,39,.45);border-color:var(--gold)}
+.ai-row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:end}
+.ai-row .ai-field{flex:1 1 180px;margin-bottom:0}
+.ai-actions{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.1rem}
+.ai-actions .btn{cursor:pointer;font:inherit}
+.ai-actions .btn:disabled{opacity:.55;cursor:wait;transform:none}
+.ai-output{margin-top:1.2rem;background:var(--surface-2,#fff);border:1.5px dashed rgba(201,162,39,.65);border-radius:14px;padding:1.2rem 1.3rem;white-space:pre-wrap;word-break:break-word;color:var(--ink);min-height:3.4rem}
+.ai-output:empty::before{content:"Your result will appear here.";color:var(--muted)}
+.ai-output a{color:var(--gold);font-weight:700}
+.ai-stats{margin-top:.8rem;color:var(--muted);font-size:.93rem;font-weight:600}
+.ai-toolnav{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:1.6rem}
+.ai-toolnav a{border:1px solid rgba(230,198,92,.65);color:var(--gold-2);border-radius:999px;padding:.45rem 1.05rem;font-weight:700;font-size:.92rem;transition:background .18s,color .18s}
+.ai-toolnav a:hover{background:var(--gold);color:var(--pine)}
+/* Chat */
+.chat-log{display:flex;flex-direction:column;gap:.7rem;max-height:420px;overflow-y:auto;padding:1.1rem;background:linear-gradient(180deg,rgba(10,61,46,.05),rgba(201,162,39,.07));border:1px solid var(--line);border-radius:16px;margin-bottom:1rem}
+.chat-row{display:flex}
+.chat-row.user{justify-content:flex-end}
+.chat-bubble{max-width:82%;padding:.7rem 1.05rem;border-radius:18px;line-height:1.55;word-break:break-word;box-shadow:0 4px 14px rgba(6,35,28,.1)}
+.chat-row.bot .chat-bubble{background:var(--surface-2,#fff);border:1px solid var(--line);border-bottom-left-radius:6px;color:var(--ink)}
+.chat-row.user .chat-bubble{background:linear-gradient(135deg,var(--emerald-2),var(--emerald));color:#fff;border-bottom-right-radius:6px}
+.chat-bubble a{color:var(--gold);font-weight:700;word-break:break-all}
+.chat-row.user .chat-bubble a{color:var(--gold-3)}
+.quick-chips{display:flex;flex-wrap:wrap;gap:.55rem;margin-bottom:1.1rem}
+.quick-chip,.preset-chip{font:inherit;font-weight:600;cursor:pointer;border-radius:999px;padding:.45rem 1rem;border:1.5px solid rgba(201,162,39,.65);background:transparent;color:var(--heading);transition:all .18s}
+.quick-chip:hover,.preset-chip:hover{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--pine);transform:translateY(-2px)}
+.chat-form{display:flex;gap:.6rem}
+.chat-form input{flex:1;min-width:0;font:inherit;color:var(--ink);background:var(--surface-2,#fff);border:1.5px solid var(--line);border-radius:999px;padding:.75rem 1.2rem}
+.chat-form input:focus{outline:3px solid rgba(201,162,39,.45);border-color:var(--gold)}
+.chat-form button{border:0;cursor:pointer;font:inherit;font-weight:800;border-radius:999px;padding:.75rem 1.6rem;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--pine);transition:filter .15s}
+.chat-form button:hover{filter:brightness(1.07)}
+/* Translation */
+.swap-btn{flex:0 0 auto;width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);background:transparent;color:var(--heading);font-size:1.25rem;cursor:pointer;transition:transform .25s,background .18s}
+.swap-btn:hover{background:var(--gold);color:var(--pine);transform:rotate(180deg)}
+/* Image */
+.img-frame{margin-top:1.2rem;border:1.5px dashed rgba(201,162,39,.65);border-radius:16px;overflow:hidden;background:linear-gradient(160deg,var(--pine-2),var(--emerald));min-height:220px;display:grid;place-items:center}
+.img-frame img{display:block;width:100%;height:auto;max-width:640px;margin:0 auto}
+.img-frame img.loading{opacity:.35;filter:blur(3px)}
+.img-frame img:not([src]){display:none}
+.img-placeholder{color:#d7e4d7;padding:2.6rem 1.4rem;text-align:center;font-weight:600}
+.img-frame:has(img[src]) .img-placeholder{display:none}
+.ai-links{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));max-width:920px;margin:0 auto}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar" id="top">
+  <div class="topbar-in">
+    <a class="logo" href="index.html" aria-label="Amin Sharif Shuvo — Home"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5440"/><stop offset="1" stop-color="#04150f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)" stroke="#c9a227" stroke-width="2.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#e6c65c" stroke-width="2.5"/><path d="M40 20a13 13 0 1 0 4 16A15 15 0 0 1 40 20z" fill="#e6c65c"/><circle cx="32" cy="32" r="3" fill="#fff7dd"/></svg><span class="logo-text">AMIN SHARIF <em>SHUVO</em><small>Textile Engineering Student • Dhaka</small></span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Dark / light mode"><span aria-hidden="true">☾</span></button>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="main-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="quran.html">Quran</a>
+      <a href="hadith.html">Hadith</a>
+      <a href="video.html">Videos</a>
+      <a href="index.html#news">Updates</a>
+      <a href="tools.html">Tools</a>
+      <a href="ai.html" class="active" aria-current="page">AI Zone</a>
+      <a href="explore.html">Explore</a>
+      <a href="index.html#cv">CV</a>
+      <a href="index.html#contact">Contact</a>
+      <a class="tg" href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+
+<section class="hero page-hero">
+  <div class="hero-in">
+    <div class="bismillah arabic anim" lang="ar">رَبِّ زِدْنِي عِلْمًا</div>
+    <div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div>
+    <h1 class="anim d1">AI <span class="gold">Zone</span></h1>
+    <p class="tagline anim d2">Free basic AI tools that run right here on this website — a site assistant, writing templates, translation, a summarizer and image generation. For full, powerful AI, use the trusted links at the bottom of this page.</p>
+    <nav class="ai-toolnav anim d3" aria-label="AI tools on this page">
+      <a href="#assistant">Site Assistant</a>
+      <a href="#writing">AI Writing</a>
+      <a href="#translation">AI Translation</a>
+      <a href="#summarizer">AI Summarizer</a>
+      <a href="#image">AI Image</a>
+      <a href="#full-ai">Full AI Links</a>
+    </nav>
+  </div>
+</section>
+
+<section class="block" id="assistant"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Chat</div><h2>Site Assistant</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
+  <div class="ai-panel reveal">
+    <p class="ai-honest"><b>Site Assistant — answers about this website; for full AI use links below.</b> This is a simple rule-based helper built into the page, not a large AI model. It knows about prayer times, exams, halaqa, videos, the CV, tools, news and contact details.</p>
+    <div class="chat-log" id="chat-log" aria-live="polite" aria-label="Chat with the Site Assistant"></div>
+    <div class="quick-chips" aria-label="Quick questions">
+      <button class="quick-chip" type="button" data-q="When are today's prayer times?">Prayer times</button>
+      <button class="quick-chip" type="button" data-q="When is the SSC exam 2027?">SSC exam 2027</button>
+      <button class="quick-chip" type="button" data-q="When is the HSC exam 2027?">HSC exam 2027</button>
+      <button class="quick-chip" type="button" data-q="Tell me about the Friday halaqa and courses">Halaqa &amp; courses</button>
+      <button class="quick-chip" type="button" data-q="Where can I watch videos?">Videos &amp; channels</button>
+      <button class="quick-chip" type="button" data-q="How can I contact Shuvo on WhatsApp?">Contact / WhatsApp</button>
+      <button class="quick-chip" type="button" data-q="Where is the CV?">CV</button>
+      <button class="quick-chip" type="button" data-q="What tools are on this website?">Tools</button>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <label class="sr-only" for="chat-input">Ask the Site Assistant</label>
+      <input id="chat-input" type="text" placeholder="Ask about this website… e.g. prayer times" autocomplete="off">
+      <button type="submit">Send</button>
+    </form>
+  </div>
+</div></section>
+
+<section class="block alt" id="writing"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Write</div><h2>AI Writing</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
+  <div class="ai-panel reveal">
+    <p class="ai-honest"><b>Honest note:</b> this is a free <b>template generator</b> that runs in your browser. It builds a structured outline with introduction, body and conclusion prompts for your topic — you fill in your own words. For a full AI-written draft, use <a href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a>, <a href="https://gemini.google.com" target="_blank" rel="noopener">Gemini</a> or <a href="https://claude.ai" target="_blank" rel="noopener">Claude</a>.</p>
+    <div class="ai-row">
+      <label class="ai-field">Topic
+        <input id="write-topic" type="text" placeholder="e.g. Importance of Tree Plantation" autocomplete="off">
+      </label>
+      <label class="ai-field">Type
+        <select id="write-type">
+          <option value="essay" selected>Essay</option>
+          <option value="letter">Letter</option>
+          <option value="application">Application</option>
+          <option value="paragraph">Paragraph</option>
+        </select>
+      </label>
+    </div>
+    <div class="ai-actions">
+      <button class="btn btn-gold" type="button" id="write-generate">Generate Template</button>
+      <button class="btn btn-outline" type="button" id="write-copy">Copy</button>
+    </div>
+    <div class="ai-output" id="write-output" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="block" id="translation"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Translate</div><h2>AI Translation</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
+  <div class="ai-panel reveal">
+    <p class="ai-honest"><b>How it works:</b> translation uses the free <b>MyMemory</b> service over the internet (up to about 500 characters per request, with a daily limit). If it is busy, use the Google Translate link below.</p>
+    <div class="ai-row">
+      <label class="ai-field">From
+        <select id="tr-from">
+          <option value="en" selected>English</option>
+          <option value="bn">Bangla</option>
+          <option value="ar">Arabic</option>
+          <option value="ur">Urdu</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </label>
+      <button class="swap-btn" type="button" id="tr-swap" aria-label="Swap languages" title="Swap languages">⇄</button>
+      <label class="ai-field">To
+        <select id="tr-to">
+          <option value="bn" selected>Bangla</option>
+          <option value="en">English</option>
+          <option value="ar">Arabic</option>
+          <option value="ur">Urdu</option>
+          <option value="hi">Hindi</option>
+        </select>
+      </label>
+    </div>
+    <label class="ai-field" style="margin-top:1.1rem">Text to translate
+      <textarea id="tr-input" rows="4" maxlength="500" placeholder="Type or paste your text here (up to 500 characters)…"></textarea>
+    </label>
+    <div class="ai-actions">
+      <button class="btn btn-gold" type="button" id="tr-translate">Translate</button>
+      <button class="btn btn-outline" type="button" id="tr-copy">Copy Result</button>
+      <a class="btn btn-outline" id="tr-google" href="https://translate.google.com/?sl=en&amp;tl=bn&amp;op=translate" target="_blank" rel="noopener">Open in Google Translate</a>
+    </div>
+    <div class="ai-output" id="tr-output" aria-live="polite"></div>
+  </div>
+</div></section>
+
+<section class="block alt" id="summarizer"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Summarize</div><h2>AI Summarizer</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
+  <div class="ai-panel reveal">
+    <p class="ai-honest"><b>How it works:</b> this summarizer runs entirely in your browser. It scores every sentence by its key words and keeps the most important ones, in their original order — nothing is sent anywhere.</p>
+    <label class="ai-field">Paste your text
+      <textarea id="sum-input" rows="8" placeholder="Paste a long article, lesson or passage here…"></textarea>
+    </label>
+    <div class="ai-row">
+      <label class="ai-field">Summary length
+        <select id="sum-count">
+          <option value="3" selected>3 sentences</option>
+          <option value="5">5 sentences</option>
+          <option value="8">8 sentences</option>
+        </select>
+      </label>
+    </div>
+    <div class="ai-actions">
+      <button class="btn btn-gold" type="button" id="sum-generate">Summarize</button>
+      <button class="btn btn-outline" type="button" id="sum-copy">Copy Summary</button>
+    </div>
+    <div class="ai-output" id="sum-output" aria-live="polite"></div>
+    <p class="ai-stats" id="sum-stats" aria-live="polite"></p>
+  </div>
+</div></section>
+
+<section class="block" id="image"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Create</div><h2>AI Image Generation</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
+  <div class="ai-panel reveal">
+    <p class="ai-honest"><b>Honest note:</b> images are generated by the free <b>Pollinations</b> service and can take <b>10–60 seconds</b>. Please keep prompts halal — the suggested prompts below use patterns, nature, architecture and calligraphy art, with <b>no people and no faces</b>.</p>
+    <div class="quick-chips" aria-label="Suggested image prompts">
+      <button class="preset-chip" type="button" data-preset="geometric">Islamic geometric pattern</button>
+      <button class="preset-chip" type="button" data-preset="nature">Peaceful nature</button>
+      <button class="preset-chip" type="button" data-preset="mosque">Mosque architecture</button>
+      <button class="preset-chip" type="button" data-preset="calligraphy">Calligraphy art</button>
+    </div>
+    <label class="ai-field">Describe your image
+      <input id="img-prompt" type="text" placeholder="e.g. emerald and gold Islamic geometric pattern, no people" autocomplete="off">
+    </label>
+    <div class="ai-actions">
+      <button class="btn btn-gold" type="button" id="img-generate">Generate Image</button>
+      <a class="btn btn-outline hide" id="img-download" href="#" download="ai-image.jpg" target="_blank" rel="noopener">Download Image</a>
+    </div>
+    <p class="ai-stats" id="img-status" aria-live="polite"></p>
+    <div class="img-frame">
+      <p class="img-placeholder">۞<br>Your generated image will appear here.</p>
+      <img id="img-result" alt="" width="1024" height="1024">
+    </div>
+  </div>
+</div></section>
+
+<section class="block alt" id="full-ai"><div class="wrap">
+  <div class="sec-head reveal"><div class="kicker">Go Further</div><h2>Full AI Services</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>The tools above are simple and free. For full AI chat, writing and research, use these well-known services directly.</p></div>
+  <div class="ai-links">
+    <a class="biglink reveal" href="https://chatgpt.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">✦</span><span class="bl-text"><b>ChatGPT</b><span>Full AI chat and writing by OpenAI</span></span><span class="arrow" aria-hidden="true">→</span></a>
+    <a class="biglink reveal" href="https://gemini.google.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">✧</span><span class="bl-text"><b>Gemini</b><span>Full AI chat and writing by Google</span></span><span class="arrow" aria-hidden="true">→</span></a>
+    <a class="biglink reveal" href="https://claude.ai" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">❖</span><span class="bl-text"><b>Claude</b><span>Full AI chat and writing by Anthropic</span></span><span class="arrow" aria-hidden="true">→</span></a>
+    <a class="biglink reveal" href="https://www.perplexity.ai" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">⌕</span><span class="bl-text"><b>Perplexity</b><span>AI answers with sources and research</span></span><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  <p class="note reveal">Always verify religious information from the Qur'an and authentic Sunnah — AI answers can be wrong. For Quran and Hadith, start from the <a href="quran.html">Quran</a> and <a href="hadith.html">Hadith</a> pages on this website.</p>
+</div></section>
+
+</main>
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <div class="foot-logo"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5440"/><stop offset="1" stop-color="#04150f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)" stroke="#c9a227" stroke-width="2.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#e6c65c" stroke-width="2.5"/><path d="M40 20a13 13 0 1 0 4 16A15 15 0 0 1 40 20z" fill="#e6c65c"/><circle cx="32" cy="32" r="3" fill="#fff7dd"/></svg><span>AMIN SHARIF <em>SHUVO</em></span></div>
+      <p>Textile Engineering student at DIU and Islamic content creator from Uttara, Dhaka — sharing knowledge upon the Qur'an and authentic Sunnah, according to the manhaj of the Salaf.</p>
+      <p class="foot-ar arabic" lang="ar">رَبِّ زِدْنِي عِلْمًا</p>
+      <div class="foot-social" aria-label="My social media">
+        <a href="https://www.youtube.com/@aminsharifshuvo" target="_blank" rel="noopener" aria-label="YouTube AMIN SHARIF" title="YouTube AMIN SHARIF"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="M10.5 9.5v5l4.5-2.5z" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.facebook.com/aminsharifshuvoo" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 8h2.5V4.5H14A4 4 0 0 0 10 8.5V11H7.5v3.5H10V21h3.5v-6.5h2.6l.6-3.5h-3.2V8.7c0-.4.2-.7.5-.7z" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.instagram.com/zahinshuvo" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://www.threads.net/@zahinshuvo" target="_blank" rel="noopener" aria-label="Threads" title="Threads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg></a>
+        <a href="https://t.me/salaflens" target="_blank" rel="noopener" aria-label="Telegram" title="Telegram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 4 10.5 14.5"/><path d="M21 4 14 20l-3.5-5.5L5 12z"/></svg></a>
+        <a href="https://www.pinterest.com/BrotherShuvo/" target="_blank" rel="noopener" aria-label="Pinterest" title="Pinterest"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M10 20l2.2-7M9.5 10.5c.3-2 1.8-3 3.5-2.6 1.9.4 2.7 2.3 1.8 4-.8 1.6-2.9 2-4.3.9"/></svg></a>
+        <a href="https://github.com/aminsharifshuvo" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6 3.5 12 8 18M16 6l4.5 6L16 18M13.5 4l-3 16"/></svg></a>
+        <a href="mailto:aminsharifshuvo@gmail.com" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+      </div>
+    </div>
+    <nav aria-label="Footer sections">
+      <h4>Sections</h4>
+      <a href="index.html">Home</a>
+      <a href="quran.html">Quran</a>
+      <a href="hadith.html">Hadith</a>
+      <a href="video.html">Videos</a>
+      <a href="index.html#news">Updates</a>
+      <a href="tools.html">Tools</a>
+      <a href="ai.html">AI Zone</a>
+      <a href="explore.html">Explore</a>
+      <a href="index.html#cv">CV</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <nav aria-label="Footer links">
+      <h4>Connect</h4>
+      <a href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram Channel</a>
+      <a href="https://t.me/salaflens_bot" target="_blank" rel="noopener">Telegram Bot — Ask a Question</a>
+      <a href="https://www.youtube.com/@aminsharifshuvo" target="_blank" rel="noopener">YouTube — AMIN SHARIF</a>
+      <a href="https://www.youtube.com/@zahinshuvo" target="_blank" rel="noopener">YouTube — ZAHIN SHUVO</a>
+      <a href="https://www.youtube.com/@thisisshuvoofficial" target="_blank" rel="noopener">YouTube — THIS IS SHUVO</a>
+    </nav>
+  </div>
+  <div class="foot-bottom">© <span id="year">2026</span> Amin Sharif Shuvo — All praise belongs to Allah.</div>
+</footer>
+<a class="wa-float" href="https://wa.me/8801728590595" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2 2.8 2.4 5 5.2 5.2l1-1.5-2.4-1-1 .8a6.4 6.4 0 0 1-1.7-1.7l.8-1-1-2.4z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
+<button class="to-top" type="button" aria-label="Back to top">↑</button>
+<script src="script.js" defer></script>
+<script src="portal.js" defer></script>
+<script src="ai.js" defer></script>
+<script data-goatcounter="https://aminsharifshuvo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

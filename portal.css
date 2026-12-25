@@ -1,0 +1,135 @@
+/* Amin Sharif Shuvo — portal components. Shared by index, explore, tools and AI pages.
+   Emerald + gold, matching style.css variables. Dark via [data-theme="dark"]. */
+
+/* ---------- Layout grids ---------- */
+.portal-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.portal-grid.wide{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}
+.dash-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));align-items:start}
+.stat-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.cat-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(185px,1fr))}
+
+/* ---------- Cards ---------- */
+.tool-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.4rem;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:.85rem;text-align:left;transition:transform .22s,box-shadow .22s,border-color .22s}
+.tool-card:hover{border-color:rgba(201,162,39,.8);box-shadow:0 20px 44px rgba(6,35,28,.17),0 0 30px rgba(201,162,39,.16)}
+.tool-card h3{color:var(--heading);font-size:1.18rem;line-height:1.35}
+.tool-card h3 .ic{color:var(--gold);margin-right:.45rem}
+.tool-card p{color:var(--muted);font-size:.95rem}
+.tool-card ul{color:var(--muted);font-size:.95rem;padding-left:1.15rem;display:grid;gap:.3rem}
+.tool-card .btn{align-self:flex-start}
+.tool-card .btn-row .btn{align-self:auto}
+.stat-card{background:radial-gradient(320px 160px at 90% -30%,rgba(201,162,39,.35),transparent 60%),linear-gradient(150deg,var(--emerald),var(--pine));border:1px solid rgba(201,162,39,.65);border-radius:var(--radius);padding:1.5rem 1.3rem;text-align:center;color:#f4efe0;box-shadow:var(--shadow)}
+.stat-card b{display:block;font-size:2.1rem;line-height:1.15;background:linear-gradient(120deg,var(--gold-3),var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat-card span{color:#d7e4d7;font-weight:600;font-size:.92rem}
+.cat-card{display:flex;flex-direction:column;gap:.35rem;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--emerald-2);border-radius:16px;padding:1.25rem 1.15rem;box-shadow:0 5px 18px rgba(6,35,28,.07);transition:transform .2s,box-shadow .2s,border-color .2s}
+.cat-card:hover{transform:translateY(-5px);border-top-color:var(--gold);box-shadow:0 18px 38px rgba(6,35,28,.16),0 0 26px rgba(201,162,39,.16)}
+.cat-card .ic{font-size:1.55rem;color:var(--gold);line-height:1}
+.cat-card b{color:var(--heading);font-size:1.05rem}
+.cat-card span{color:var(--muted);font-size:.88rem;line-height:1.5}
+
+/* ---------- Forms ---------- */
+.field{display:grid;gap:.4rem;font-weight:700;color:var(--heading);font-size:.95rem;text-align:left}
+.input,.textarea,.select{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.78rem 1rem;width:100%}
+.textarea{min-height:120px;resize:vertical;line-height:1.6}
+.input:focus,.textarea:focus,.select:focus{outline:3px solid rgba(201,162,39,.45);border-color:var(--gold)}
+.input::placeholder,.textarea::placeholder{color:var(--muted);opacity:.75}
+.btn-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.btn-row.center{justify-content:center}
+button.btn{cursor:pointer;font:inherit}
+.result-box{background:linear-gradient(160deg,rgba(201,162,39,.13),rgba(18,117,90,.08));border:1px solid rgba(201,162,39,.6);border-radius:14px;padding:1rem 1.15rem;color:var(--ink);font-size:.98rem;overflow-wrap:anywhere}
+.result-box:empty{display:none}
+.result-box b{color:var(--heading)}
+
+/* ---------- Chips & tabs ---------- */
+.chip-row{display:flex;flex-wrap:wrap;gap:.55rem}
+button.chip,a.chip{font:inherit;cursor:pointer}
+.chip.active{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--pine);border-color:var(--gold);box-shadow:0 8px 20px rgba(201,162,39,.35)}
+.tabs{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center}
+.tab-btn{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:.52rem 1.3rem;border:2px solid rgba(10,61,46,.4);background:transparent;color:var(--heading);transition:all .18s}
+.tab-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.tab-btn.active{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--pine);border-color:var(--gold);box-shadow:0 8px 20px rgba(201,162,39,.35)}
+
+/* ---------- Dashboard lists ---------- */
+.fav-item,.notif-item,.hist-item{display:flex;align-items:center;gap:.7rem;background:var(--surface-2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:.65rem .9rem}
+.fav-item a,.hist-item a{font-weight:700;color:var(--heading);overflow-wrap:anywhere}
+.fav-item a:hover,.hist-item a:hover{color:var(--gold)}
+.fav-item small,.hist-item small,.notif-item small{display:block;color:var(--muted);font-size:.82rem;font-weight:500}
+.fav-item .grow,.hist-item .grow,.notif-item .grow{flex:1;min-width:0}
+.fav-remove{flex:0 0 auto;width:32px;height:32px;border-radius:50%;border:1px solid rgba(201,162,39,.7);background:transparent;color:var(--gold);font-size:.95rem;cursor:pointer;transition:all .15s}
+.fav-remove:hover{background:#b3261e;border-color:#b3261e;color:#fff}
+.dash-list{display:grid;gap:.55rem;list-style:none}
+.dash-empty{color:var(--muted);font-size:.94rem}
+.notif-item{align-items:flex-start}
+.notif-item .when{flex:0 0 auto;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--pine);font-weight:800;font-size:.78rem;border-radius:999px;padding:.22rem .7rem;margin-top:.1rem;white-space:nowrap}
+.notif-item b{color:var(--heading)}
+
+/* ---------- Universal search ---------- */
+.uni-search{max-width:780px;margin:0 auto;display:grid;gap:1.1rem}
+.uni-search .search{margin:0;max-width:none}
+.search-results{display:grid;gap:.6rem;text-align:left}
+.search-results:empty{display:none}
+.search-hit{display:flex;align-items:center;gap:.8rem;background:var(--surface);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:14px;padding:.85rem 1.1rem;box-shadow:0 5px 16px rgba(6,35,28,.06);transition:transform .18s,border-color .18s}
+.search-hit:hover{transform:translateY(-3px);border-color:rgba(201,162,39,.8)}
+.search-hit b{display:block;color:var(--heading)}
+.search-hit span{color:var(--muted);font-size:.88rem}
+.search-hit .arrow{margin-left:auto;color:var(--gold);font-weight:800}
+
+/* ---------- Weather ---------- */
+.weather-card{position:relative;overflow:hidden;color:#f4efe0;border:1px solid rgba(201,162,39,.7);border-radius:var(--radius-lg);padding:2rem 1.7rem;box-shadow:var(--shadow-lg);background:radial-gradient(560px 260px at 88% -25%,rgba(201,162,39,.4),transparent 60%),linear-gradient(155deg,var(--emerald),var(--pine))}
+.weather-card h3{color:#fff;font-size:1.3rem}
+.weather-now{display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap;margin-top:.6rem}
+.weather-temp{font-size:clamp(2.6rem,7vw,3.8rem);font-weight:800;line-height:1;background:linear-gradient(120deg,var(--gold-3),var(--gold-2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.weather-meta{color:#d7e4d7;font-size:.97rem;display:grid;gap:.15rem}
+.weather-meta b{color:#fff}
+.weather-days{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:.7rem;margin-top:1.3rem}
+.weather-day{background:rgba(255,255,255,.07);border:1px solid rgba(230,198,92,.4);border-radius:14px;padding:.8rem .6rem;text-align:center}
+.weather-day b{display:block;color:var(--gold-2);font-size:.88rem;letter-spacing:.04em}
+.weather-day .wd-ic{font-size:1.4rem;line-height:1.5}
+.weather-day span{color:#e8dfc2;font-size:.9rem;font-weight:600}
+.weather-src{margin-top:1rem;color:#b9cec0;font-size:.86rem}
+.weather-src a{color:var(--gold-2);font-weight:700}
+
+/* ---------- Chat (AI zone) ---------- */
+.chat-box{display:grid;gap:.8rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:1.4rem;max-height:560px;overflow-y:auto}
+.chat-msg{max-width:86%;padding:.85rem 1.1rem;border-radius:18px;line-height:1.65;font-size:.98rem;overflow-wrap:anywhere;white-space:pre-wrap}
+.chat-msg.user{justify-self:end;background:linear-gradient(140deg,var(--emerald-2),var(--emerald));color:#f4efe0;border-bottom-right-radius:6px}
+.chat-msg.bot{justify-self:start;background:linear-gradient(160deg,rgba(201,162,39,.16),rgba(18,117,90,.09));border:1px solid rgba(201,162,39,.55);color:var(--ink);border-bottom-left-radius:6px}
+.chat-msg small{display:block;margin-top:.45rem;font-size:.8rem;opacity:.75;font-weight:700}
+
+/* ---------- Pomodoro / misc widgets ---------- */
+.pomo-time{font-size:clamp(2.8rem,8vw,4rem);font-weight:800;text-align:center;color:var(--heading);line-height:1.1;font-variant-numeric:tabular-nums}
+.pomo-mode{text-align:center;color:var(--gold);font-weight:800;letter-spacing:.18em;text-transform:uppercase;font-size:.8rem}
+.explore-sec{scroll-margin-top:96px}
+.explore-sec .sec-head{text-align:left;margin-bottom:1.5rem}
+.explore-sec .sec-head p{margin:.4rem 0 0}
+.explore-sec .sec-head .ornament{justify-content:flex-start;margin:.7rem 0 .1rem}
+.link-list{display:grid;gap:.55rem;list-style:none}
+.link-list a{font-weight:700;color:var(--heading)}
+.link-list a:hover{color:var(--gold)}
+.link-list li{color:var(--muted);font-size:.95rem}
+
+/* ---------- Dark theme ---------- */
+[data-theme="dark"] .tool-card,[data-theme="dark"] .cat-card,[data-theme="dark"] .search-hit,[data-theme="dark"] .chat-box{background:var(--surface)}
+[data-theme="dark"] .input,[data-theme="dark"] .textarea,[data-theme="dark"] .select{background:var(--surface-2);color:var(--ink)}
+[data-theme="dark"] .fav-item,[data-theme="dark"] .notif-item,[data-theme="dark"] .hist-item{background:var(--surface-2)}
+[data-theme="dark"] .tab-btn{border-color:rgba(230,198,92,.5)}
+[data-theme="dark"] .result-box{background:linear-gradient(160deg,rgba(201,162,39,.14),rgba(18,117,90,.14))}
+
+/* ---------- Responsive ---------- */
+@media(max-width:640px){
+  .portal-grid,.dash-grid{grid-template-columns:1fr}
+  .cat-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}
+  .tool-card{padding:1.35rem 1.15rem}
+  .chat-msg{max-width:94%}
+  .notif-item{flex-wrap:wrap}
+  .weather-card{padding:1.6rem 1.2rem}
+}
+@media (prefers-reduced-motion:reduce){
+  .tool-card,.cat-card,.search-hit,.tab-btn{transition:none}
+}
+
+/* ---------- Hero / About portrait (bridge photo) ---------- */
+.hero-portrait{width:min(210px,52vw);margin:1.4rem auto .4rem;padding:6px;border-radius:999px 999px 26px 26px;background:linear-gradient(160deg,var(--gold-3),var(--gold) 55%,#8a6d14);box-shadow:0 24px 54px rgba(0,0,0,.5),0 0 0 1px rgba(244,226,160,.5),0 0 44px rgba(201,162,39,.35)}
+.hero-portrait img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;border-radius:999px 999px 21px 21px;border:2px solid rgba(4,21,15,.55)}
+.about-photo{display:block;width:min(220px,70%);margin:0 auto 1.2rem;aspect-ratio:3/4;object-fit:cover;object-position:center 22%;border-radius:999px 999px 22px 22px;border:3px solid var(--gold);box-shadow:0 0 0 6px rgba(201,162,39,.18),0 16px 36px rgba(0,0,0,.45)}
+.stat-card a#active-now{color:var(--gold-2);font-weight:800;font-size:1.05rem;text-decoration:underline;text-underline-offset:4px}
+.stat-card a#active-now:hover{color:#fff}
