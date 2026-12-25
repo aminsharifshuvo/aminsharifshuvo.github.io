@@ -257,3 +257,22 @@ footer nav a:hover{color:#fff;transform:translateX(3px)}
   .cv-grid{grid-template-columns:1fr}
   .cv-list>div{grid-template-columns:104px 1fr}
 }
+
+/* My Social Media */
+.social-group{color:var(--emerald);font-size:1.15rem;letter-spacing:.06em;text-transform:uppercase;margin:2rem 0 1rem;text-align:center}
+.social-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(255px,1fr))}
+.social-card{display:flex;align-items:center;gap:1rem;background:var(--paper);border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:16px;padding:1.1rem 1.25rem;box-shadow:0 5px 18px rgba(6,35,28,.07);transition:transform .2s,box-shadow .2s,border-color .2s}
+.social-card:hover{transform:translateY(-4px);border-color:rgba(201,162,39,.8);border-left-color:var(--emerald);box-shadow:0 16px 34px rgba(6,35,28,.15),0 0 26px rgba(201,162,39,.2)}
+.social-ic{flex:0 0 auto;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;color:var(--gold-2);background:radial-gradient(circle at 35% 28%,var(--emerald-3),var(--pine));border:1.5px solid var(--gold);box-shadow:0 8px 18px rgba(6,35,28,.28)}
+.social-ic svg{width:27px;height:27px}
+.social-text{display:grid;gap:.08rem;min-width:0}
+.social-text b{color:var(--emerald);font-size:1.02rem;line-height:1.3}
+.social-handle{color:var(--gold);font-weight:700;font-size:.88rem;overflow-wrap:anywhere}
+.social-desc{color:var(--muted);font-size:.86rem}
+.social-card .arrow{margin-left:auto;color:var(--gold);font-weight:800;transition:transform .2s}
+.social-card:hover .arrow{transform:translateX(4px)}
+.foot-social{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
+.foot-social a{width:40px;height:40px;display:grid;place-items:center;border-radius:12px;color:var(--gold-2);border:1px solid rgba(201,162,39,.55);background:rgba(255,255,255,.05);transition:transform .18s,box-shadow .18s,background .18s}
+.foot-social a:hover{transform:translateY(-3px);background:rgba(201,162,39,.18);box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 16px rgba(201,162,39,.25);color:#fff}
+.foot-social svg{width:21px;height:21px}
+@media(max-width:520px){.social-grid{grid-template-columns:1fr}}
