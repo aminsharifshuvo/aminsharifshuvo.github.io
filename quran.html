@@ -1,67 +1,96 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>কুরআন — SALAF LENS</title>
-<meta name="description" content="আল-কুরআন পড়ুন অর্থ, তাফসীর ও তিলাওয়াতসহ — SALAF LENS।">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306231c'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23c9a227' font-family='serif' font-weight='bold'%3ES%3C/text%3E%3C/svg%3E">
+<title>Quran — Amin Sharif Shuvo</title>
+<meta name="description" content="Read the Qur'an with translation, tafsir and recitation — Amin Sharif Shuvo.">
+<meta name="theme-color" content="#06231c">
+<meta name="author" content="Amin Sharif Shuvo">
+<link rel="canonical" href="https://aminsharifshuvo.github.io/quran.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Amin Sharif Shuvo">
+<meta property="og:title" content="Quran — Amin Sharif Shuvo">
+<meta property="og:description" content="Read the Qur'an with translation, tafsir and recitation — Amin Sharif Shuvo.">
+<meta property="og:url" content="https://aminsharifshuvo.github.io/quran.html">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Quran — Amin Sharif Shuvo">
+<meta name="twitter:description" content="Read the Qur'an with translation, tafsir and recitation — Amin Sharif Shuvo.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&amp;family=Amiri:wght@400;700&amp;display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="topbar">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="topbar" id="top">
   <div class="topbar-in">
-    <a class="logo" href="index.html"><span class="mark">S</span><span>SALAF LENS<small>কুরআন ও সহিহ সুন্নাহর আলোকে</small></span></a>
-    <button class="burger" aria-label="মেনু" aria-expanded="false">☰</button>
-    <nav class="nav">
-      <a href="index.html">হোম</a>
-      <a href="quran.html">কুরআন</a>
-      <a href="hadith.html">হাদীস</a>
-      <a href="video.html">ভিডিও</a>
+    <a class="logo" href="index.html" aria-label="Amin Sharif Shuvo — Home"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5440"/><stop offset="1" stop-color="#04150f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)" stroke="#c9a227" stroke-width="2.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#e6c65c" stroke-width="2.5"/><path d="M40 20a13 13 0 1 0 4 16A15 15 0 0 1 40 20z" fill="#e6c65c"/><circle cx="32" cy="32" r="3" fill="#fff7dd"/></svg><span class="logo-text">AMIN SHARIF <em>SHUVO</em><small>Textile Engineering Student • Dhaka</small></span></a>
+    <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
+    <nav class="nav" id="main-nav" aria-label="Main menu">
+      <a href="index.html">Home</a>
+      <a href="quran.html">Quran</a>
+      <a href="hadith.html">Hadith</a>
+      <a href="video.html">Videos</a>
+      <a href="index.html#about">About</a>
       <a class="tg" href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram</a>
     </nav>
   </div>
 </header>
+<main id="main">
 
 <section class="hero page-hero">
-  <div class="bismillah arabic">الْقُرْآنُ الْكَرِيم</div>
-  <h1>আল-কুরআন</h1>
-  <p class="tagline">আরবি মূল পাঠ, অর্থ, তাফসীর ও তিলাওয়াত — নিচের বড় বাটনগুলো quran.com-এ খুলবে।</p>
+  <div class="hero-in">
+    <div class="bismillah arabic anim" lang="ar">الْقُرْآنُ الْكَرِيم</div>
+    <div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div>
+    <h1 class="anim d1">The Noble Qur'an</h1>
+    <p class="tagline anim d2">Quran resources I share with you: original Arabic text, translation, tafsir and recitation — the big buttons below open on quran.com.</p>
+    <form class="search anim d3" data-search="https://quran.com/search?q=" role="search">
+      <label class="sr-only" for="q-quran">Search the Qur'an</label>
+      <input id="q-quran" type="search" placeholder="Search the Qur'an — type a word or topic…" autocomplete="off">
+      <button type="submit">Search</button>
+    </form>
+  </div>
 </section>
 <section class="block"><div class="wrap">
-  <div class="sec-head"><div class="kicker">Quran.com</div><h2>কুরআনের সুবিধাসমূহ</h2><div class="rule"></div></div>
-  <div class="biglinks"><a class="biglink" href="https://quran.com" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>কুরআন পড়ুন</b><span>আরবি পাঠ ও অর্থসহ সম্পূর্ণ কুরআন</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/surah" target="_blank" rel="noopener"><span class="ic">☰</span><span><b>সূরার তালিকা</b><span>১১৪টি সূরা থেকে বেছে পড়ুন</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/juz/1" target="_blank" rel="noopener"><span class="ic">❖</span><span><b>পারা (জুয) অনুযায়ী</b><span>৩০ পারায় ভাগ করে পড়ুন</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/radio" target="_blank" rel="noopener"><span class="ic">♪</span><span><b>তিলাওয়াত শুনুন</b><span>বিখ্যাত ক্বারীদের অডিও তিলাওয়াত</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/1" target="_blank" rel="noopener"><span class="ic">✎</span><span><b>তাফসীর</b><span>আয়াতের ব্যাখ্যা ও তাফসীর পড়ুন</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/1?translations=161" target="_blank" rel="noopener"><span class="ic">অ</span><span><b>শব্দে শব্দে অর্থ</b><span>প্রতিটি আরবি শব্দের অর্থ জানুন</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/search" target="_blank" rel="noopener"><span class="ic">⌕</span><span><b>কুরআনে খুঁজুন</b><span>শব্দ বা বিষয় দিয়ে আয়াত খুঁজুন</span></span><span class="arrow">→</span></a></div>
+  <div class="sec-head reveal"><div class="kicker">Quran.com</div><h2>Quran Features</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
+  <div class="biglinks"><a class="biglink reveal" href="https://quran.com" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Read the Qur'an</b><span>The complete Qur'an with Arabic text and translation</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/surah" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">☰</span><span class="bl-text"><b>List of Surahs</b><span>Choose and read from all 114 surahs</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/juz/1" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">❖</span><span class="bl-text"><b>By Juz (Para)</b><span>Read divided into 30 juz</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/radio" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">♪</span><span class="bl-text"><b>Listen to Recitation</b><span>Audio recitation by renowned reciters</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/1" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">✎</span><span class="bl-text"><b>Tafsir</b><span>Read the explanation and tafsir of the verses</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/1?translations=161" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">Aa</span><span class="bl-text"><b>Word-by-Word Meaning</b><span>Learn the meaning of every Arabic word</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/search" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">⌕</span><span class="bl-text"><b>Search the Qur'an</b><span>Find verses by word or topic</span></span><span class="arrow" aria-hidden="true">→</span></a></div>
 </div></section>
 <section class="block alt"><div class="wrap">
-  <div class="sec-head"><div class="kicker">Quick Surahs</div><h2>জনপ্রিয় সূরা</h2><div class="rule"></div></div>
-  <div class="biglinks"><a class="biglink" href="https://quran.com/1" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>সূরা আল-ফাতিহা</b><span>Al-Fatihah — সূরা নং 1</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/2" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>সূরা আল-বাকারা</b><span>Al-Baqarah — সূরা নং 2</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/18" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>সূরা আল-কাহফ</b><span>Al-Kahf — সূরা নং 18</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/36" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>সূরা ইয়াসীন</b><span>Ya-Sin — সূরা নং 36</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/55" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>সূরা আর-রাহমান</b><span>Ar-Rahman — সূরা নং 55</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/56" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>সূরা আল-ওয়াকিয়া</b><span>Al-Waqi'ah — সূরা নং 56</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/67" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>সূরা আল-মুলক</b><span>Al-Mulk — সূরা নং 67</span></span><span class="arrow">→</span></a><a class="biglink" href="https://quran.com/112" target="_blank" rel="noopener"><span class="ic">۞</span><span><b>সূরা আল-ইখলাস</b><span>Al-Ikhlas — সূরা নং 112</span></span><span class="arrow">→</span></a></div>
+  <div class="sec-head reveal"><div class="kicker">Quick Surahs</div><h2>Popular Surahs</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
+  <div class="biglinks"><a class="biglink reveal" href="https://quran.com/1" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Surah Al-Fatihah</b><span>Al-Fatihah — Surah 1</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/2" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Surah Al-Baqarah</b><span>Al-Baqarah — Surah 2</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/18" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Surah Al-Kahf</b><span>Al-Kahf — Surah 18</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/36" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Surah Ya-Sin</b><span>Ya-Sin — Surah 36</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/55" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Surah Ar-Rahman</b><span>Ar-Rahman — Surah 55</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/56" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Surah Al-Waqi'ah</b><span>Al-Waqi'ah — Surah 56</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/67" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Surah Al-Mulk</b><span>Al-Mulk — Surah 67</span></span><span class="arrow" aria-hidden="true">→</span></a><a class="biglink reveal" href="https://quran.com/112" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">۞</span><span class="bl-text"><b>Surah Al-Ikhlas</b><span>Al-Ikhlas — Surah 112</span></span><span class="arrow" aria-hidden="true">→</span></a></div>
 </div></section>
 
+</main>
 <footer>
   <div class="foot-in">
-    <div>
-      <h4>SALAF LENS</h4>
-      <p style="max-width:300px">কুরআন ও সহিহ সুন্নাহর আলোকে সালাফদের মানহাজে বিশুদ্ধ জ্ঞান প্রচারের প্রয়াস।</p>
+    <div class="foot-brand">
+      <div class="foot-logo"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5440"/><stop offset="1" stop-color="#04150f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)" stroke="#c9a227" stroke-width="2.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#e6c65c" stroke-width="2.5"/><path d="M40 20a13 13 0 1 0 4 16A15 15 0 0 1 40 20z" fill="#e6c65c"/><circle cx="32" cy="32" r="3" fill="#fff7dd"/></svg><span>AMIN SHARIF <em>SHUVO</em></span></div>
+      <p>Textile Engineering student at DIU and Islamic content creator from Uttara, Dhaka — sharing knowledge upon the Qur'an and authentic Sunnah, according to the manhaj of the Salaf.</p>
+      <p class="foot-ar arabic" lang="ar">رَبِّ زِدْنِي عِلْمًا</p>
     </div>
-    <div>
-      <h4>বিভাগ</h4>
-      <a href="index.html">হোম</a>
-      <a href="quran.html">কুরআন</a>
-      <a href="hadith.html">হাদীস</a>
-      <a href="video.html">ভিডিও</a>
-    </div>
-    <div>
-      <h4>যুক্ত থাকুন</h4>
-      <a href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram চ্যানেল</a>
-      <a href="https://t.me/salaflens_bot" target="_blank" rel="noopener">Telegram বট</a>
+    <nav aria-label="Footer sections">
+      <h4>Sections</h4>
+      <a href="index.html">Home</a>
+      <a href="quran.html">Quran</a>
+      <a href="hadith.html">Hadith</a>
+      <a href="video.html">Videos</a>
+      <a href="index.html#about">About Me</a>
+    </nav>
+    <nav aria-label="Footer links">
+      <h4>Connect</h4>
+      <a href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram Channel</a>
+      <a href="https://t.me/salaflens_bot" target="_blank" rel="noopener">Telegram Bot — Ask a Question</a>
       <a href="https://www.youtube.com/@aminsharifshuvo" target="_blank" rel="noopener">YouTube — AMIN SHARIF</a>
       <a href="https://www.youtube.com/@zahinshuvo" target="_blank" rel="noopener">YouTube — ZAHIN SHUVO</a>
-    </div>
+      <a href="https://www.youtube.com/@thisisshuvoofficial" target="_blank" rel="noopener">YouTube — THIS IS SHUVO</a>
+    </nav>
   </div>
-  <div class="foot-bottom">© <span id="year">2026</span> SALAF LENS — সকল প্রশংসা আল্লাহর জন্য।</div>
+  <div class="foot-bottom">© <span id="year">2026</span> Amin Sharif Shuvo — All praise belongs to Allah.</div>
 </footer>
-<script src="script.js"></script>
+<button class="to-top" type="button" aria-label="Back to top">↑</button>
+<script src="script.js" defer></script>
 </body>
 </html>
