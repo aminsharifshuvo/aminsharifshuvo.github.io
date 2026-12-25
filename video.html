@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('ass-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,13 +29,19 @@
 <header class="topbar" id="top">
   <div class="topbar-in">
     <a class="logo" href="index.html" aria-label="Amin Sharif Shuvo — Home"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5440"/><stop offset="1" stop-color="#04150f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)" stroke="#c9a227" stroke-width="2.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#e6c65c" stroke-width="2.5"/><path d="M40 20a13 13 0 1 0 4 16A15 15 0 0 1 40 20z" fill="#e6c65c"/><circle cx="32" cy="32" r="3" fill="#fff7dd"/></svg><span class="logo-text">AMIN SHARIF <em>SHUVO</em><small>Textile Engineering Student • Dhaka</small></span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Dark / light mode"><span aria-hidden="true">☾</span></button>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="main-nav" aria-label="Main menu">
       <a href="index.html">Home</a>
       <a href="quran.html">Quran</a>
       <a href="hadith.html">Hadith</a>
       <a href="video.html">Videos</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#projects">Projects</a>
       <a href="index.html#about">About</a>
+      <a href="index.html#cv">CV</a>
+      <a href="index.html#updates">Updates</a>
+      <a href="index.html#contact">Contact</a>
       <a class="tg" href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram</a>
     </nav>
   </div>
@@ -112,6 +119,8 @@
       <a href="quran.html">Quran</a>
       <a href="hadith.html">Hadith</a>
       <a href="video.html">Videos</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#projects">Projects</a>
       <a href="index.html#about">About Me</a>
     </nav>
     <nav aria-label="Footer links">
@@ -125,6 +134,7 @@
   </div>
   <div class="foot-bottom">© <span id="year">2026</span> Amin Sharif Shuvo — All praise belongs to Allah.</div>
 </footer>
+<a class="wa-float" href="https://wa.me/8801728590595" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2 2.8 2.4 5 5.2 5.2l1-1.5-2.4-1-1 .8a6.4 6.4 0 0 1-1.7-1.7l.8-1-1-2.4z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
 <button class="to-top" type="button" aria-label="Back to top">↑</button>
 <script src="script.js" defer></script>
 </body>

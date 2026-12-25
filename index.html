@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Amiri:ital,wght@0,400;0,700;1,400&amp;display=swap" rel="stylesheet">
+<script>(function(){try{var t=localStorage.getItem('ass-theme');if(!t&&window.matchMedia('(prefers-color-scheme: dark)').matches)t='dark';if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -28,14 +29,19 @@
 <header class="topbar" id="top">
   <div class="topbar-in">
     <a class="logo" href="index.html" aria-label="Amin Sharif Shuvo — Home"><svg class="logo-svg" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0e5440"/><stop offset="1" stop-color="#04150f"/></linearGradient></defs><rect x="2" y="2" width="60" height="60" rx="16" fill="url(#lg)" stroke="#c9a227" stroke-width="2.5"/><circle cx="32" cy="32" r="17" fill="none" stroke="#e6c65c" stroke-width="2.5"/><path d="M40 20a13 13 0 1 0 4 16A15 15 0 0 1 40 20z" fill="#e6c65c"/><circle cx="32" cy="32" r="3" fill="#fff7dd"/></svg><span class="logo-text">AMIN SHARIF <em>SHUVO</em><small>Textile Engineering Student • Dhaka</small></span></a>
+    <button class="theme-toggle" type="button" aria-label="Switch to dark mode" title="Dark / light mode"><span aria-hidden="true">☾</span></button>
     <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav"><span></span><span></span><span></span></button>
     <nav class="nav" id="main-nav" aria-label="Main menu">
       <a href="index.html">Home</a>
       <a href="quran.html">Quran</a>
       <a href="hadith.html">Hadith</a>
       <a href="video.html">Videos</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#projects">Projects</a>
       <a href="index.html#about">About</a>
       <a href="index.html#cv">CV</a>
+      <a href="index.html#updates">Updates</a>
+      <a href="index.html#contact">Contact</a>
       <a class="tg" href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram</a>
     </nav>
   </div>
@@ -78,15 +84,34 @@
   </div>
 </section>
 
-<section class="block alt">
+<section class="block alt" id="daily-hadith">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Daily Reminder</div><h2>Today's Reminder</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
-    <div class="quote reveal" id="daily-reminder" aria-live="polite">
+    <div class="sec-head reveal"><div class="kicker">Daily Hadith</div><h2>Hadith of the Day</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p id="dr-date"></p></div>
+    <div class="quote quote-big reveal" id="daily-reminder" aria-live="polite">
       <div class="arabic" lang="ar" id="dr-arabic">كُنْ فِي الدُّنْيَا كَأَنَّكَ غَرِيبٌ، أَوْ عَابِرُ سَبِيلٍ</div>
       <p class="meaning" id="dr-meaning">“Be in this world as if you were a stranger or a traveller.”</p>
       <span class="ref" id="dr-ref">Sahih al-Bukhari 6416</span>
+      <div class="quote-nav">
+        <button class="btn btn-ghost btn-sm" type="button" id="dr-prev">← Previous</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="dr-next">Next →</button>
+      </div>
     </div>
     <p class="note reveal">A new verse or hadith every day, rotating by date — always with a verified reference.</p>
+  </div>
+</section>
+
+<section class="block" id="prayer-times">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Salah</div><h2>Prayer Times — Dhaka</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p id="prayer-date">Today's prayer times for Dhaka, Bangladesh.</p></div>
+    <div class="prayer-grid reveal" id="prayer-grid" aria-live="polite">
+      <div class="prayer-card" data-prayer="Fajr"><span>Fajr</span><b>—</b></div>
+      <div class="prayer-card" data-prayer="Sunrise"><span>Sunrise</span><b>—</b></div>
+      <div class="prayer-card" data-prayer="Dhuhr"><span id="dhuhr-label">Dhuhr</span><b>—</b></div>
+      <div class="prayer-card" data-prayer="Asr"><span>Asr</span><b>—</b></div>
+      <div class="prayer-card" data-prayer="Maghrib"><span>Maghrib</span><b>—</b></div>
+      <div class="prayer-card" data-prayer="Isha"><span>Isha</span><b>—</b></div>
+    </div>
+    <p class="note reveal" id="prayer-note">Loading prayer times… Source: <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan</a>. Please confirm with your local mosque.</p>
   </div>
 </section>
 
@@ -211,6 +236,84 @@
   </div>
 </section>
 
+<section class="block" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">My Work</div><h2>My Projects</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div></div>
+    <div class="grid grid-3">
+      <article class="card reveal"><div class="icon" aria-hidden="true">☾</div><h3>SALAF LENS</h3><p>My dawah platform — daily Qur'an verses, authentic hadith and reminders upon the manhaj of the Salaf.</p><div class="btnrow center"><a class="btn btn-dark btn-sm" href="https://t.me/salaflens" target="_blank" rel="noopener">Telegram</a><a class="btn btn-outline btn-sm" href="https://www.facebook.com/profile.php?id=1140326619158874" target="_blank" rel="noopener">Facebook</a></div></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">✿</div><h3>This is Shuvo</h3><p>My tree-plantation initiative — planting and caring for trees as an ongoing charity, one video at a time.</p><div class="btnrow center"><a class="btn btn-dark btn-sm" href="https://www.youtube.com/@thisisshuvoofficial" target="_blank" rel="noopener">YouTube</a></div></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">▶</div><h3>AMIN SHARIF</h3><p>My main channel — hadith, verses, duas, Seerah and Islamic history with verified references.</p><div class="btnrow center"><a class="btn btn-dark btn-sm" href="https://www.youtube.com/@aminsharifshuvo" target="_blank" rel="noopener">YouTube</a><a class="btn btn-outline btn-sm" href="https://www.facebook.com/profile.php?id=1474101309123386" target="_blank" rel="noopener">Facebook</a></div></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">✦</div><h3>ZAHIN SHUVO</h3><p>Good manners and beautiful conduct — family, social and everyday etiquette in Islam.</p><div class="btnrow center"><a class="btn btn-dark btn-sm" href="https://www.youtube.com/@zahinshuvo" target="_blank" rel="noopener">YouTube</a></div></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">۞</div><h3>Pahara Matrimonial</h3><p>An Islamic matrimonial project I am developing — helping people find a righteous spouse the halal way. <b>In development.</b></p></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">⌂</div><h3>This Website</h3><p>My personal website — built and maintained by me, bringing my videos, CV and projects together in one place.</p><div class="btnrow center"><a class="btn btn-dark btn-sm" href="index.html">aminsharifshuvo.github.io</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section class="block alt" id="gallery">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Places I Love</div><h2>Gallery</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Selected places close to my heart, drawn as artwork. Tap a picture to enlarge it.</p></div>
+    <!-- Scenic SVG artwork only; real photos can replace these cards later. -->
+    <div class="gallery-filters reveal" role="group" aria-label="Filter gallery">
+      <button type="button" class="filter-btn active" data-filter="all">All</button>
+      <button type="button" class="filter-btn" data-filter="travel">Travel</button>
+      <button type="button" class="filter-btn" data-filter="nature">Nature</button>
+      <button type="button" class="filter-btn" data-filter="campus">Campus</button>
+      <button type="button" class="filter-btn" data-filter="islamic">Islamic</button>
+    </div>
+    <div class="gallery-grid">
+      <button class="gallery-card reveal" data-cat="travel" type="button" data-caption="Cox's Bazar — The longest sea beach — waves, sand and open sky." aria-label="Enlarge artwork: Cox's Bazar">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-sea-0e7c86" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#e6c65c" stop-opacity=".45"/><stop offset="1" stop-color="#0a4d68" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-sea-0e7c86)"/><circle cx="310" cy="62" r="30" fill="#e6c65c"/><path d="M0 150 Q60 128 120 150 T240 150 T400 150 V260 H0Z" fill="#0a4d68"/><path d="M0 185 Q70 165 140 185 T280 185 T400 185 V260 H0Z" fill="#0e7c86" opacity=".75"/><path d="M0 228 Q90 210 180 228 T400 228 V260 H0Z" fill="#f4e2a0"/></svg>
+        <span class="gallery-cap"><b>Cox's Bazar</b><span>The longest sea beach — waves, sand and open sky.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="travel" type="button" data-caption="Bandarban Hills — Green hills and clouds in the Chittagong Hill Tracts." aria-label="Enlarge artwork: Bandarban Hills">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-hills-12755a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#f4e2a0" stop-opacity=".45"/><stop offset="1" stop-color="#0a3d2e" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-hills-12755a)"/><circle cx="72" cy="56" r="26" fill="#f4e2a0"/><path d="M0 210 L110 92 L190 175 L265 78 L400 205 V260 H0Z" fill="#0a3d2e"/><path d="M0 238 L130 150 L230 225 L320 145 L400 225 V260 H0Z" fill="#12755a"/><path d="M40 78 q30-16 60 0 M250 52 q34-18 68 0" stroke="#ffffff" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/></svg>
+        <span class="gallery-cap"><b>Bandarban Hills</b><span>Green hills and clouds in the Chittagong Hill Tracts.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="nature" type="button" data-caption="Sundarbans — The great mangrove forest of the Bengal delta." aria-label="Enlarge artwork: Sundarbans">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-forest-0e5440" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#e6c65c" stop-opacity=".45"/><stop offset="1" stop-color="#06231c" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-forest-0e5440)"/><circle cx="330" cy="54" r="25" fill="#e6c65c"/><path d="M0 205 Q200 175 400 205 V260 H0Z" fill="#0e5440"/><g fill="#06231c"><path d="M55 205 l26-78 26 78z"/><path d="M125 212 l32-98 32 98z"/><path d="M215 208 l27-82 27 82z"/><path d="M300 214 l34-104 34 104z"/></g><path d="M0 238 Q120 222 240 238 T400 238 V260 H0Z" fill="#e6c65c" opacity=".55"/></svg>
+        <span class="gallery-cap"><b>Sundarbans</b><span>The great mangrove forest of the Bengal delta.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="islamic" type="button" data-caption="Makkah — The Kaaba — the heart of every Muslim's prayer." aria-label="Enlarge artwork: Makkah">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-kaaba-c9a227" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#e6c65c" stop-opacity=".45"/><stop offset="1" stop-color="#0a3d2e" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-kaaba-c9a227)"/><circle cx="66" cy="52" r="24" fill="#e6c65c"/><g><path d="M128 108 L250 82 L292 116 L292 226 L150 226 L128 198Z" fill="#17211c"/><path d="M128 108 L170 132 L292 116 L250 82Z" fill="#26362d"/><rect x="138" y="140" width="150" height="18" fill="#e6c65c" transform="skewY(-4)"/><rect x="238" y="168" width="28" height="58" fill="#e6c65c"/></g><path d="M0 232 H400 V260 H0Z" fill="#c9a227"/><g stroke="#0a3d2e" stroke-width="6"><path d="M42 232v-58M358 232v-58"/></g><circle cx="42" cy="164" r="10" fill="#e6c65c"/><circle cx="358" cy="164" r="10" fill="#e6c65c"/></svg>
+        <span class="gallery-cap"><b>Makkah</b><span>The Kaaba — the heart of every Muslim's prayer.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="islamic" type="button" data-caption="Madinah — The city of the Prophet ﷺ — domes and minarets." aria-label="Enlarge artwork: Madinah">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-mosque-12755a" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#e6c65c" stop-opacity=".45"/><stop offset="1" stop-color="#0a3d2e" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-mosque-12755a)"/><circle cx="338" cy="52" r="24" fill="#e6c65c"/><g fill="#0a3d2e"><rect x="118" y="158" width="164" height="82" rx="6"/><path d="M200 78c34 34 52 52 52 80H148c0-28 18-46 52-80z"/><rect x="72" y="105" width="20" height="135" rx="8"/><rect x="308" y="105" width="20" height="135" rx="8"/><path d="M82 78l14 30H68zM318 78l14 30h-28z"/></g><g fill="#e6c65c"><rect x="184" y="192" width="32" height="48" rx="16"/><circle cx="200" cy="66" r="7"/><rect x="147" y="182" width="18" height="34" rx="9"/><rect x="235" y="182" width="18" height="34" rx="9"/></g><rect x="0" y="238" width="400" height="22" fill="#12755a"/></svg>
+        <span class="gallery-cap"><b>Madinah</b><span>The city of the Prophet ﷺ — domes and minarets.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="campus" type="button" data-caption="DIU Campus — My university life — Daffodil International University." aria-label="Enlarge artwork: DIU Campus">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-campus-0e5440" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#f4e2a0" stop-opacity=".45"/><stop offset="1" stop-color="#7a5b12" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-campus-0e5440)"/><circle cx="330" cy="54" r="25" fill="#f4e2a0"/><g fill="#7a5b12"><rect x="92" y="108" width="216" height="128" rx="8"/><path d="M78 112 L200 58 L322 112Z" fill="#0e5440"/></g><g fill="#f4e2a0"><rect x="118" y="136" width="28" height="34" rx="4"/><rect x="164" y="136" width="28" height="34" rx="4"/><rect x="210" y="136" width="28" height="34" rx="4"/><rect x="254" y="136" width="28" height="34" rx="4"/><rect x="182" y="188" width="36" height="48" rx="16"/></g><path d="M0 240 Q200 222 400 240 V260 H0Z" fill="#0e5440"/><g fill="#7a5b12"><circle cx="58" cy="198" r="28"/><circle cx="346" cy="198" r="28"/></g></svg>
+        <span class="gallery-cap"><b>DIU Campus</b><span>My university life — Daffodil International University.</span></span>
+      </button>
+      <button class="gallery-card reveal" data-cat="travel" type="button" data-caption="Rangpur — Green fields of northern Bangladesh." aria-label="Enlarge artwork: Rangpur">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-fields0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#e6c65c" stop-opacity=".45"/><stop offset="1" stop-color="#7fae4c" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-fields0)"/><circle cx="70" cy="54" r="25" fill="#e6c65c"/><path d="M0 150 H400 V260 H0Z" fill="#7fae4c"/><path d="M0 185 H400 M0 220 H400" stroke="#e6c65c" stroke-width="5" opacity=".6"/><path d="M70 150 L30 260 M170 150 L155 260 M270 150 L285 260 M360 150 L395 260" stroke="#12755a" stroke-width="5" opacity=".7"/></svg>
+        <span class="gallery-cap"><b>Rangpur</b><span>Green fields of northern Bangladesh.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="travel" type="button" data-caption="Kurigram River — Wide rivers and quiet chars of Kurigram." aria-label="Enlarge artwork: Kurigram River">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-river1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#f4e2a0" stop-opacity=".45"/><stop offset="1" stop-color="#0a4d68" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-river1)"/><circle cx="330" cy="52" r="24" fill="#f4e2a0"/><path d="M0 130 Q200 105 400 135 V260 H0Z" fill="#0a4d68"/><path d="M0 175 Q110 155 220 175 T400 175 M0 215 Q120 195 240 215 T400 215" stroke="#ffffff" stroke-width="6" fill="none" opacity=".65" stroke-linecap="round"/><path d="M0 128 Q200 102 400 132 L400 112 Q200 86 0 108Z" fill="#0e7c86"/></svg>
+        <span class="gallery-cap"><b>Kurigram River</b><span>Wide rivers and quiet chars of Kurigram.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="travel" type="button" data-caption="Dhaka — Uttara — My home area in the capital city." aria-label="Enlarge artwork: Dhaka — Uttara">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-city2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#e6c65c" stop-opacity=".45"/><stop offset="1" stop-color="#173f35" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-city2)"/><circle cx="66" cy="50" r="23" fill="#e6c65c"/><g fill="#173f35"><rect x="38" y="118" width="52" height="122"/><rect x="104" y="84" width="62" height="156"/><rect x="180" y="128" width="48" height="112"/><rect x="242" y="70" width="66" height="170"/><rect x="322" y="112" width="50" height="128"/></g><g fill="#e6c65c"><rect x="52" y="100" width="10" height="12"/><rect x="52" y="130" width="10" height="12"/><rect x="52" y="160" width="10" height="12"/><rect x="52" y="195" width="10" height="12"/><rect x="70" y="100" width="10" height="12"/><rect x="70" y="130" width="10" height="12"/><rect x="70" y="160" width="10" height="12"/><rect x="70" y="195" width="10" height="12"/><rect x="120" y="100" width="10" height="12"/><rect x="120" y="130" width="10" height="12"/><rect x="120" y="160" width="10" height="12"/><rect x="120" y="195" width="10" height="12"/><rect x="142" y="100" width="10" height="12"/><rect x="142" y="130" width="10" height="12"/><rect x="142" y="160" width="10" height="12"/><rect x="142" y="195" width="10" height="12"/><rect x="194" y="100" width="10" height="12"/><rect x="194" y="130" width="10" height="12"/><rect x="194" y="160" width="10" height="12"/><rect x="194" y="195" width="10" height="12"/><rect x="258" y="100" width="10" height="12"/><rect x="258" y="130" width="10" height="12"/><rect x="258" y="160" width="10" height="12"/><rect x="258" y="195" width="10" height="12"/><rect x="282" y="100" width="10" height="12"/><rect x="282" y="130" width="10" height="12"/><rect x="282" y="160" width="10" height="12"/><rect x="282" y="195" width="10" height="12"/><rect x="336" y="100" width="10" height="12"/><rect x="336" y="130" width="10" height="12"/><rect x="336" y="160" width="10" height="12"/><rect x="336" y="195" width="10" height="12"/></g><rect x="0" y="238" width="400" height="22" fill="#0a3d2e"/></svg>
+        <span class="gallery-cap"><b>Dhaka — Uttara</b><span>My home area in the capital city.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="nature" type="button" data-caption="Savar — Jahangirnagar — Lakes and greenery at Jahangirnagar." aria-label="Enlarge artwork: Savar — Jahangirnagar">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-lake3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#f4e2a0" stop-opacity=".45"/><stop offset="1" stop-color="#0e7c86" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-lake3)"/><circle cx="322" cy="54" r="25" fill="#f4e2a0"/><path d="M0 150 Q200 128 400 150 V260 H0Z" fill="#0e7c86"/><ellipse cx="200" cy="205" rx="150" ry="34" fill="#f4e2a0" opacity=".5"/><g fill="#0e5440"><circle cx="56" cy="128" r="34"/><circle cx="112" cy="140" r="26"/><circle cx="344" cy="128" r="34"/><circle cx="292" cy="142" r="24"/></g><rect x="50" y="150" width="10" height="42" fill="#5b4326"/><rect x="338" y="150" width="10" height="42" fill="#5b4326"/></svg>
+        <span class="gallery-cap"><b>Savar — Jahangirnagar</b><span>Lakes and greenery at Jahangirnagar.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="nature" type="button" data-caption="Tree Plantation — Planting trees — a charity that keeps giving." aria-label="Enlarge artwork: Tree Plantation">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-tree4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#e6c65c" stop-opacity=".45"/><stop offset="1" stop-color="#12755a" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-tree4)"/><circle cx="330" cy="52" r="24" fill="#e6c65c"/><path d="M0 222 Q200 202 400 222 V260 H0Z" fill="#7a5b12"/><rect x="192" y="150" width="16" height="78" rx="7" fill="#5b4326"/><g fill="#12755a"><circle cx="200" cy="108" r="58"/><circle cx="150" cy="132" r="38"/><circle cx="252" cy="132" r="38"/></g><g fill="#e6c65c"><circle cx="176" cy="96" r="7"/><circle cx="224" cy="84" r="7"/><circle cx="206" cy="132" r="7"/><circle cx="156" cy="126" r="6"/><circle cx="248" cy="120" r="6"/></g><path d="M96 232 q10-22 24-24 M292 234 q12-20 26-20" stroke="#12755a" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+        <span class="gallery-cap"><b>Tree Plantation</b><span>Planting trees — a charity that keeps giving.</span></span>
+      </button>
+<button class="gallery-card reveal" data-cat="nature" type="button" data-caption="Rooftop Garden — Green corners of home — plants I care for." aria-label="Enlarge artwork: Rooftop Garden">
+        <svg viewBox="0 0 400 260" role="img" aria-hidden="true" focusable="false"><defs><linearGradient id="g-garden5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdf3d8"/><stop offset=".55" stop-color="#f4e2a0" stop-opacity=".45"/><stop offset="1" stop-color="#0e5440" stop-opacity=".35"/></linearGradient></defs><rect width="400" height="260" fill="url(#g-garden5)"/><circle cx="68" cy="50" r="23" fill="#f4e2a0"/><rect x="0" y="218" width="400" height="42" fill="#5b4326"/><g><path d="M52 218 v-44 M120 218 v-58 M200 218 v-48 M282 218 v-62 M350 218 v-42" stroke="#0e5440" stroke-width="7" stroke-linecap="round"/><g fill="#0e5440"><circle cx="52" cy="160" r="24"/><circle cx="120" cy="146" r="30"/><circle cx="200" cy="156" r="26"/><circle cx="282" cy="142" r="32"/><circle cx="350" cy="162" r="23"/></g><g fill="#f4e2a0"><circle cx="112" cy="138" r="6"/><circle cx="288" cy="132" r="6"/><circle cx="200" cy="148" r="6"/><circle cx="52" cy="152" r="5"/></g><path d="M28 218 h344" stroke="#f4e2a0" stroke-width="5"/></g></svg>
+        <span class="gallery-cap"><b>Rooftop Garden</b><span>Green corners of home — plants I care for.</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
 <section class="block">
   <div class="wrap">
     <div class="sec-head reveal"><div class="kicker">My Videos</div><h2>My Videos</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>Watch every video from all my channels right here on my website — below is my full AMIN SHARIF playlist.</p></div>
@@ -219,6 +322,27 @@
     </div>
     <p class="note reveal">Every video of this channel can be watched one by one from the playlist. All videos from my other channels are in the Videos section.</p>
     <div class="cta reveal"><a class="btn btn-dark" href="video.html">All My Videos</a></div>
+  </div>
+</section>
+
+<section class="block" id="updates">
+  <div class="wrap">
+    <div class="sec-head reveal"><div class="kicker">Updates</div><h2>Upcoming Exams &amp; Events</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>My upcoming exams and events — updated as dates are announced.</p></div>
+    <!-- UPDATES: edit the cards below when dates change. Keep dates honest: write "To be announced" until confirmed. -->
+    <h3 class="social-group reveal">Exams</h3>
+    <div class="grid grid-3">
+      <article class="card reveal"><div class="icon" aria-hidden="true">✎</div><h3>Mechanics of Materials</h3><p>Retake exam to be taken.</p><span class="result">Date: To be announced</span></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">⚙</div><h3>Fundamentals of Mechanical Engineering</h3><p>Retake exam to be taken.</p><span class="result">Date: To be announced</span></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">✦</div><h3>Physics II</h3><p>Retake exam to be taken.</p><span class="result">Date: To be announced</span></article>
+    </div>
+    <p class="note reveal">Fall 2026 finals completed in December 2026 — Apparel Merchandising, Wet Processing II, Accounting and Principles of Marketing.</p>
+    <h3 class="social-group reveal">Events</h3>
+    <div class="grid grid-2">
+      <article class="card reveal"><div class="icon" aria-hidden="true">☾</div><h3>Friday Halaqa</h3><p>DS Islamic Center, Uttara — every Friday, 4:00 PM to Maghrib.</p><span class="result">Every Friday</span></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">❖</div><h3>Family Wedding Invitation</h3><p>A family wedding invitation to attend.</p><span class="result">1 January 2027</span></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">۞</div><h3>LSA Winter Reunion &amp; Picnic</h3><p>LSA Executive Committee winter reunion and picnic — January 2027.</p><span class="result">Date &amp; venue: To be announced</span></article>
+      <article class="card reveal"><div class="icon" aria-hidden="true">✿</div><h3>BBQ 2026 with Friends</h3><p>Planned for early January 2027.</p><span class="result">Date: To be announced</span></article>
+    </div>
   </div>
 </section>
 
@@ -249,6 +373,7 @@
       <a class="social-card reveal" href="https://studentsconnect.xyz/" target="_blank" rel="noopener" aria-label="StudentConnect @aminsharifshuvo"><span class="social-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M21.5 9v5"/></svg></span><span class="social-text"><b>StudentConnect</b><span class="social-handle">@aminsharifshuvo</span><span class="social-desc">Seeking-knowledge videos</span></span><span class="arrow" aria-hidden="true">→</span></a>
       <a class="social-card reveal" href="https://hikmah.net/" target="_blank" rel="noopener" aria-label="Hikmah @aminsharifshuvo"><span class="social-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h13a1 1 0 0 1 1 1v15H6a1 1 0 0 1-1-1z"/><path d="M5 18a1 1 0 0 1 1-1h13"/></svg></span><span class="social-text"><b>Hikmah</b><span class="social-handle">@aminsharifshuvo</span><span class="social-desc">Seeking-knowledge videos</span></span><span class="arrow" aria-hidden="true">→</span></a>
       <a class="social-card reveal" href="https://github.com/aminsharifshuvo" target="_blank" rel="noopener" aria-label="GitHub @aminsharifshuvo"><span class="social-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6 3.5 12 8 18M16 6l4.5 6L16 18M13.5 4l-3 16"/></svg></span><span class="social-text"><b>GitHub</b><span class="social-handle">@aminsharifshuvo</span><span class="social-desc">My GitHub profile</span></span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="social-card reveal" href="https://wa.me/8801728590595" target="_blank" rel="noopener" aria-label="WhatsApp chat"><span class="social-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2 2.8 2.4 5 5.2 5.2l1-1.5-2.4-1-1 .8a6.4 6.4 0 0 1-1.7-1.7l.8-1-1-2.4z" fill="currentColor" stroke="none"/></svg></span><span class="social-text"><b>WhatsApp</b><span class="social-handle">Chat with me</span><span class="social-desc">Message me on WhatsApp</span></span><span class="arrow" aria-hidden="true">→</span></a>
       <a class="social-card reveal" href="mailto:aminsharifshuvo@gmail.com" aria-label="Email aminsharifshuvo@gmail.com"><span class="social-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></span><span class="social-text"><b>Email</b><span class="social-handle">aminsharifshuvo@gmail.com</span><span class="social-desc">Write to me directly</span></span><span class="arrow" aria-hidden="true">→</span></a>
     </div>
   </div>
@@ -256,9 +381,19 @@
 
 <section class="block" id="contact">
   <div class="wrap">
-    <div class="sec-head reveal"><div class="kicker">Contact</div><h2>Contact Me</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>For questions or collaboration, email me or message my Telegram bot.</p></div>
+    <div class="sec-head reveal"><div class="kicker">Contact</div><h2>Contact Me</h2><div class="ornament" aria-hidden="true"><span></span><i>۞</i><span></span></div><p>For questions or collaboration, send me a message.</p></div>
+    <form class="contact-form reveal" id="contact-form">
+      <div class="form-row">
+        <label>Your name<input type="text" name="name" autocomplete="name" required placeholder="Your name"></label>
+        <label>Your email<input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+      </div>
+      <label>Message<textarea name="message" rows="5" required placeholder="Write your message…"></textarea></label>
+      <button class="btn btn-gold" type="submit">Send via Email</button>
+      <p class="note">This opens your own email app with the message ready to send to aminsharifshuvo@gmail.com — nothing is sent from this website itself.</p>
+    </form>
     <div class="cta reveal">
       <a class="btn btn-dark" href="mailto:aminsharifshuvo@gmail.com">aminsharifshuvo@gmail.com</a>
+      <a class="btn btn-outline" href="https://wa.me/8801728590595" target="_blank" rel="noopener">WhatsApp</a>
       <a class="btn btn-outline" href="https://t.me/salaflens_bot" target="_blank" rel="noopener">Telegram Bot</a>
     </div>
   </div>
@@ -277,6 +412,11 @@
   </div>
 </section>
 
+<dialog class="lightbox" id="lightbox" aria-label="Enlarged artwork">
+  <button class="lightbox-close" type="button" aria-label="Close">✕</button>
+  <div class="lightbox-art"></div>
+  <p class="lightbox-cap"></p>
+</dialog>
 </main>
 <footer>
   <div class="foot-in">
@@ -301,6 +441,8 @@
       <a href="quran.html">Quran</a>
       <a href="hadith.html">Hadith</a>
       <a href="video.html">Videos</a>
+      <a href="index.html#gallery">Gallery</a>
+      <a href="index.html#projects">Projects</a>
       <a href="index.html#about">About Me</a>
       <a href="index.html#cv">My CV</a>
     </nav>
@@ -315,6 +457,7 @@
   </div>
   <div class="foot-bottom">© <span id="year">2026</span> Amin Sharif Shuvo — All praise belongs to Allah.</div>
 </footer>
+<a class="wa-float" href="https://wa.me/8801728590595" target="_blank" rel="noopener" aria-label="Chat with me on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5a8.5 8.5 0 0 0-7.3 12.8L3.5 20.5l4.3-1.1A8.5 8.5 0 1 0 12 3.5z"/><path d="M9 8.8c.2 2.8 2.4 5 5.2 5.2l1-1.5-2.4-1-1 .8a6.4 6.4 0 0 1-1.7-1.7l.8-1-1-2.4z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a>
 <button class="to-top" type="button" aria-label="Back to top">↑</button>
 <script src="script.js" defer></script>
 </body>

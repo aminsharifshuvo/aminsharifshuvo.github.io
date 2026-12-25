@@ -119,4 +119,139 @@
     drEn.textContent = item.en;
     drRef.textContent = item.ref;
   }
+
+  /* Dark / light theme toggle */
+  var themeBtn = document.querySelector(".theme-toggle");
+  function syncThemeBtn() {
+    if (!themeBtn) return;
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+    themeBtn.firstElementChild.textContent = dark ? "☀" : "☾";
+  }
+  syncThemeBtn();
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var dark = document.documentElement.getAttribute("data-theme") === "dark";
+      var next = dark ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", next);
+      try { localStorage.setItem("ass-theme", next); } catch (e) {}
+      syncThemeBtn();
+    });
+  }
+
+  /* Daily hadith: date + prev/next through the verified rotation */
+  var drDate = document.getElementById("dr-date");
+  if (drAr && drEn && drRef) {
+    var idx = ((dayNumber % reminders.length) + reminders.length) % reminders.length;
+    function showReminder(i) {
+      idx = ((i % reminders.length) + reminders.length) % reminders.length;
+      drAr.textContent = reminders[idx].ar;
+      drEn.textContent = reminders[idx].en;
+      drRef.textContent = reminders[idx].ref;
+    }
+    if (drDate) {
+      drDate.textContent = now.toLocaleDateString("en-GB", {
+        weekday: "long", day: "numeric", month: "long", year: "numeric"
+      });
+    }
+    var prevBtn = document.getElementById("dr-prev");
+    var nextBtn = document.getElementById("dr-next");
+    if (prevBtn) prevBtn.addEventListener("click", function () { showReminder(idx - 1); });
+    if (nextBtn) nextBtn.addEventListener("click", function () { showReminder(idx + 1); });
+  }
+
+  /* Prayer times — Dhaka, via Aladhan */
+  var prayerGrid = document.getElementById("prayer-grid");
+  if (prayerGrid) {
+    var prayerNote = document.getElementById("prayer-note");
+    var prayerDate = document.getElementById("prayer-date");
+    var isFriday = new Date().getDay() === 5;
+    if (isFriday) {
+      var dl = document.getElementById("dhuhr-label");
+      if (dl) dl.textContent = "Jumu'ah";
+    }
+    function fmt12(t) {
+      var p = t.split(":"), h = parseInt(p[0], 10), m = p[1];
+      var ap = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return h + ":" + m + " " + ap;
+    }
+    fetch("https://api.aladhan.com/v1/timingsByCity?city=Dhaka&country=Bangladesh&method=1")
+      .then(function (r) { if (!r.ok) throw new Error("bad response"); return r.json(); })
+      .then(function (data) {
+        var t = data.data.timings;
+        var order = ["Fajr", "Sunrise", "Dhuhr", "Asr", "Maghrib", "Isha"];
+        var nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+        var nextSet = false;
+        order.forEach(function (name) {
+          var card = prayerGrid.querySelector('[data-prayer="' + name + '"]');
+          if (!card || !t[name]) return;
+          var clean = t[name].split(" ")[0];
+          card.querySelector("b").textContent = fmt12(clean);
+          var mins = parseInt(clean.split(":")[0], 10) * 60 + parseInt(clean.split(":")[1], 10);
+          if (!nextSet && name !== "Sunrise" && mins > nowMin) {
+            card.classList.add("next");
+            nextSet = true;
+          }
+        });
+        if (!nextSet) {
+          var fajr = prayerGrid.querySelector('[data-prayer="Fajr"]');
+          if (fajr) fajr.classList.add("next");
+        }
+        if (prayerDate && data.data.date && data.data.date.readable) {
+          prayerDate.textContent = data.data.date.readable + " — Dhaka, Bangladesh";
+        }
+        if (prayerNote) {
+          prayerNote.innerHTML = 'Source: <a href="https://aladhan.com" target="_blank" rel="noopener">Aladhan</a> (Karachi method). Please confirm with your local mosque.';
+        }
+      })
+      .catch(function () {
+        if (prayerNote) {
+          prayerNote.innerHTML = 'Prayer times could not be loaded right now. See <a href="https://aladhan.com/prayer-times" target="_blank" rel="noopener">Aladhan prayer times</a> or ask your local mosque.';
+        }
+      });
+  }
+
+  /* Gallery filters + lightbox */
+  document.querySelectorAll(".filter-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      document.querySelectorAll(".filter-btn").forEach(function (b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      var f = btn.getAttribute("data-filter");
+      document.querySelectorAll(".gallery-card").forEach(function (card) {
+        card.classList.toggle("hide", f !== "all" && card.getAttribute("data-cat") !== f);
+      });
+    });
+  });
+  var lightbox = document.getElementById("lightbox");
+  if (lightbox && typeof lightbox.showModal === "function") {
+    var lbArt = lightbox.querySelector(".lightbox-art");
+    var lbCap = lightbox.querySelector(".lightbox-cap");
+    document.querySelectorAll(".gallery-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        var svg = card.querySelector("svg");
+        lbArt.innerHTML = svg ? svg.outerHTML : "";
+        lbCap.textContent = card.getAttribute("data-caption") || "";
+        lightbox.showModal();
+      });
+    });
+    lightbox.querySelector(".lightbox-close").addEventListener("click", function () { lightbox.close(); });
+    lightbox.addEventListener("click", function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+  }
+
+  /* Contact form -> visitor's email app (mailto) */
+  var contactForm = document.getElementById("contact-form");
+  if (contactForm) {
+    contactForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var fd = new FormData(contactForm);
+      var subject = "Website message from " + (fd.get("name") || "a visitor");
+      var body = (fd.get("message") || "") + "\n\n— " + (fd.get("name") || "") +
+                 " (" + (fd.get("email") || "") + ")";
+      window.location.href = "mailto:aminsharifshuvo@gmail.com?subject=" +
+        encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+    });
+  }
 })();

@@ -276,3 +276,69 @@ footer nav a:hover{color:#fff;transform:translateX(3px)}
 .foot-social a:hover{transform:translateY(-3px);background:rgba(201,162,39,.18);box-shadow:0 8px 20px rgba(0,0,0,.3),0 0 16px rgba(201,162,39,.25);color:#fff}
 .foot-social svg{width:21px;height:21px}
 @media(max-width:520px){.social-grid{grid-template-columns:1fr}}
+
+/* ---------- Theme toggle + dark theme ---------- */
+.theme-toggle{margin-left:auto;width:42px;height:42px;flex:0 0 42px;border-radius:50%;border:1px solid rgba(201,162,39,.7);background:rgba(255,255,255,.06);color:var(--gold-2);font-size:1.15rem;cursor:pointer;transition:transform .18s,background .18s}
+.theme-toggle:hover{background:rgba(201,162,39,.2);transform:rotate(15deg)}
+.nav{margin-left:.4rem}
+@media(max-width:1120px){.nav a{padding:.5rem .55rem;font-size:.9rem}}
+@media(max-width:960px){.burger{display:flex}.nav{position:absolute;top:calc(100% + 8px);left:12px;right:12px;flex-direction:column;align-items:stretch;background:rgba(4,21,15,.97);border:1px solid rgba(201,162,39,.4);border-radius:18px;padding:.7rem;gap:.3rem;box-shadow:var(--shadow-lg);opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s,transform .22s}.nav.open{opacity:1;transform:none;pointer-events:auto}.nav a{text-align:center;padding:.75rem}}
+:root{--bg:var(--cream);--surface:var(--paper);--surface-2:#fff;--heading:var(--emerald)}
+body{background:var(--bg)}
+[data-theme="dark"]{--bg:#071a13;--surface:#0c2a20;--surface-2:#0f3327;--ink:#e8f0e8;--muted:#a9bfb0;--line:#1e4636;--heading:#e6c65c;--shadow:0 12px 34px rgba(0,0,0,.4)}
+[data-theme="dark"] section.block.alt{background:linear-gradient(180deg,#092016,#071a13)}
+[data-theme="dark"] .card,[data-theme="dark"] .biglink,[data-theme="dark"] .social-card,[data-theme="dark"] .profile,[data-theme="dark"] .cv,[data-theme="dark"] .cv-panel{background:var(--surface)}
+[data-theme="dark"] .card h3,[data-theme="dark"] .biglink b,[data-theme="dark"] .social-text b,[data-theme="dark"] .sec-head h2,[data-theme="dark"] .social-group,[data-theme="dark"] .cv-head h3,[data-theme="dark"] .cv-panel h4,[data-theme="dark"] .timeline h5,[data-theme="dark"] .info-list dt,[data-theme="dark"] .cv-list dt,[data-theme="dark"] .profile-h{color:var(--heading)}
+[data-theme="dark"] .chip{background:var(--surface-2);color:#e8f0e8}
+[data-theme="dark"] .btn-outline{color:var(--gold-2);border-color:rgba(230,198,92,.6)}
+[data-theme="dark"] .btn-outline:hover{background:var(--gold);color:var(--pine)}
+[data-theme="dark"] .biglink .ic{background:linear-gradient(150deg,#123c2d,#0a2a1f);color:var(--gold-2)}
+[data-theme="dark"] .contact-form input,[data-theme="dark"] .contact-form textarea{background:var(--surface-2);color:var(--ink)}
+
+/* ---------- Daily hadith / prayer ---------- */
+.quote-big{padding:3.2rem 2rem}
+.quote-big .arabic{font-size:clamp(1.8rem,5.4vw,2.6rem)}
+.quote-big .meaning{font-size:1.28rem}
+.quote-nav{margin-top:1.6rem;display:flex;gap:.7rem;justify-content:center}
+#dr-date{font-weight:700;color:var(--gold)}
+.prayer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1rem;max-width:980px;margin:0 auto}
+.prayer-card{background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--emerald-2);border-radius:16px;padding:1.3rem 1rem;text-align:center;box-shadow:var(--shadow);transition:transform .2s,box-shadow .2s}
+.prayer-card span{display:block;color:var(--muted);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.85rem}
+.prayer-card b{display:block;color:var(--heading);font-size:1.55rem;margin-top:.35rem}
+.prayer-card.next{border-top-color:var(--gold);box-shadow:0 18px 40px rgba(201,162,39,.3);transform:translateY(-4px)}
+.prayer-card.next span::after{content:" • Next";color:var(--gold)}
+#prayer-note a{color:var(--gold);font-weight:700}
+
+/* ---------- Gallery ---------- */
+.gallery-filters{display:flex;flex-wrap:wrap;gap:.55rem;justify-content:center;margin-bottom:1.6rem}
+.filter-btn{font:inherit;font-weight:700;cursor:pointer;border-radius:999px;padding:.5rem 1.25rem;border:2px solid rgba(10,61,46,.4);background:transparent;color:var(--heading);transition:all .18s}
+.filter-btn:hover{border-color:var(--gold);transform:translateY(-2px)}
+.filter-btn.active{background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--pine);border-color:var(--gold);box-shadow:0 8px 20px rgba(201,162,39,.35)}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:1.2rem}
+.gallery-card{font:inherit;text-align:left;cursor:pointer;padding:0;overflow:hidden;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);transition:transform .22s,box-shadow .22s,border-color .22s}
+.gallery-card:hover{transform:translateY(-6px);border-color:rgba(201,162,39,.85);box-shadow:0 20px 44px rgba(6,35,28,.2),0 0 30px rgba(201,162,39,.2)}
+.gallery-card svg{display:block;width:100%;height:auto}
+.gallery-cap{display:block;padding:1rem 1.2rem 1.15rem}
+.gallery-cap b{display:block;color:var(--heading);font-size:1.08rem}
+.gallery-cap span{color:var(--muted);font-size:.92rem}
+.gallery-card.hide{display:none}
+.lightbox{border:1px solid var(--gold);border-radius:var(--radius-lg);padding:0;max-width:min(860px,94vw);background:var(--surface);color:var(--ink);box-shadow:var(--shadow-lg)}
+.lightbox::backdrop{background:rgba(4,21,15,.82);backdrop-filter:blur(4px)}
+.lightbox-art svg{display:block;width:100%;height:auto}
+.lightbox-cap{padding:1.1rem 1.4rem 1.3rem;font-weight:600;text-align:center}
+.lightbox-close{position:absolute;top:12px;right:12px;z-index:2;width:42px;height:42px;border-radius:50%;border:2px solid var(--gold);background:rgba(4,21,15,.88);color:var(--gold-2);font-size:1rem;cursor:pointer}
+
+/* ---------- Projects / contact / WhatsApp ---------- */
+.btnrow.center{justify-content:center}
+.contact-form{max-width:680px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow);padding:2rem;display:grid;gap:1.1rem;text-align:left}
+.contact-form label{display:grid;gap:.4rem;font-weight:700;color:var(--heading)}
+.contact-form input,.contact-form textarea{font:inherit;font-weight:400;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.8rem 1rem;width:100%}
+.contact-form input:focus,.contact-form textarea:focus{outline:3px solid rgba(201,162,39,.45);border-color:var(--gold)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
+@media(max-width:620px){.form-row{grid-template-columns:1fr}.contact-form{padding:1.5rem 1.2rem}}
+.contact-form .btn{justify-self:center;cursor:pointer}
+.wa-float{position:fixed;left:18px;bottom:18px;z-index:55;display:flex;align-items:center;gap:.5rem;background:#128c4a;color:#fff;font-weight:800;padding:.72rem 1.15rem .72rem .9rem;border-radius:999px;border:2px solid rgba(255,255,255,.75);box-shadow:0 14px 32px rgba(0,0,0,.35);transition:transform .18s,box-shadow .18s}
+.wa-float svg{width:24px;height:24px}
+.wa-float:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(0,0,0,.4)}
+@media(max-width:520px){.wa-float span{display:none}.wa-float{padding:.8rem}}
+.card .result{align-self:center;background:linear-gradient(135deg,var(--gold-2),var(--gold));color:var(--pine);font-weight:800;font-size:.85rem;padding:.3rem .95rem;border-radius:999px}
