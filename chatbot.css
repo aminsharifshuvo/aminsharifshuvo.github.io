@@ -1,0 +1,27 @@
+/* Shuvo AI Assistant — floating auto chat bot */
+.ass-bot-btn{position:fixed;right:18px;bottom:18px;z-index:10000;display:flex;align-items:center;gap:.55rem;border:2px solid rgba(230,198,92,.9);background:linear-gradient(135deg,#0e5440,#04150f);color:#fff7dd;font:800 15px/1 system-ui,-apple-system,"Segoe UI",sans-serif;padding:.85rem 1.1rem;border-radius:999px;box-shadow:0 16px 38px rgba(0,0,0,.38);cursor:pointer}
+.ass-bot-btn:hover{transform:translateY(-2px)}
+.ass-bot-btn .dot{width:9px;height:9px;border-radius:50%;background:#43d17c;box-shadow:0 0 0 4px rgba(67,209,124,.2)}
+.ass-bot-panel{position:fixed;right:18px;bottom:82px;z-index:10001;width:min(390px,calc(100vw - 24px));height:min(620px,calc(100dvh - 110px));display:none;flex-direction:column;overflow:hidden;border-radius:22px;border:1px solid rgba(201,162,39,.55);background:#fbfaf5;color:#17211c;box-shadow:0 28px 70px rgba(0,0,0,.42);font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+.ass-bot-panel.open{display:flex}
+.ass-bot-head{display:flex;align-items:center;gap:.75rem;padding:15px 16px;background:linear-gradient(135deg,#0e5440,#04150f);color:#fff7dd}
+.ass-bot-avatar{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:2px solid #e6c65c;border-radius:50%;font-weight:900;color:#e6c65c;background:rgba(255,255,255,.06)}
+.ass-bot-title{flex:1;min-width:0}.ass-bot-title b{display:block;font-size:17px}.ass-bot-title small{display:block;opacity:.85;margin-top:2px;line-height:1.35}
+.ass-bot-close{border:0;background:transparent;color:#fff7dd;font-size:28px;line-height:1;cursor:pointer;padding:4px}
+.ass-bot-msgs{flex:1;overflow:auto;padding:16px;background:radial-gradient(circle at top right,rgba(201,162,39,.14),transparent 42%),#fbfaf5;scroll-behavior:smooth}
+.ass-bot-msg{max-width:88%;padding:11px 13px;margin:0 0 11px;border-radius:17px;line-height:1.55;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ass-bot-msg.bot{background:#fff;border:1px solid #e4ddc7;border-bottom-left-radius:5px;box-shadow:0 4px 16px rgba(6,35,28,.06)}
+.ass-bot-msg.user{margin-left:auto;background:#0e5440;color:#fff;border-bottom-right-radius:5px}
+.ass-bot-msg a{color:#0b6b4f;font-weight:750;text-underline-offset:2px}
+.ass-bot-msg.user a{color:#fff}
+.ass-bot-typing{opacity:.75;font-style:italic}
+.ass-bot-chips{display:flex;gap:7px;flex-wrap:wrap;padding:10px 12px 4px;background:#fbfaf5}
+.ass-bot-chip{border:1px solid #c9a227;background:#fff8dc;color:#5b4700;border-radius:999px;padding:7px 10px;font:700 13px system-ui,sans-serif;cursor:pointer}
+.ass-bot-chip:hover{background:#f4e2a0}
+.ass-bot-form{display:flex;gap:8px;padding:12px;background:#fff;border-top:1px solid #e4ddc7}
+.ass-bot-input{flex:1;min-width:0;border:1px solid #cfc7aa;border-radius:999px;padding:12px 15px;font:15px system-ui,sans-serif;background:#fff;color:#17211c;outline:none}
+.ass-bot-input:focus{border-color:#0e5440;box-shadow:0 0 0 3px rgba(14,84,64,.15)}
+.ass-bot-send{border:0;border-radius:999px;background:#c9a227;color:#06231c;font:900 15px system-ui,sans-serif;padding:0 18px;cursor:pointer}
+.ass-bot-note{padding:0 14px 11px;background:#fff;color:#6b6b5f;font-size:12px;line-height:1.4;text-align:center}
+@media(max-width:520px){.ass-bot-btn{right:12px;bottom:12px;padding:.8rem}.ass-bot-btn .label{display:none}.ass-bot-panel{right:12px;bottom:72px;height:min(620px,calc(100dvh - 92px))}}
+@media(prefers-color-scheme:dark){.ass-bot-panel{background:#101713;color:#eef3ee}.ass-bot-msgs{background:#101713}.ass-bot-msg.bot{background:#1b261f;border-color:#334239}.ass-bot-msg a{color:#7ee0b8}.ass-bot-chips{background:#101713}.ass-bot-chip{background:#243127;color:#f4e2a0}.ass-bot-form,.ass-bot-note{background:#172019}.ass-bot-input{background:#101713;color:#fff;border-color:#435248}}

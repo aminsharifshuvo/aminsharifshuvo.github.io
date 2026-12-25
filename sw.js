@@ -1,11 +1,11 @@
 /* Amin Sharif Shuvo — PWA service worker */
-const CACHE = "shuvo-pwa-v1";
+const CACHE = "shuvo-pwa-v2";
 const CORE = [
   "/", "/index.html", "/quran.html", "/hadith.html", "/video.html",
   "/blog.html", "/conference.html", "/tools.html", "/ai.html",
   "/explore.html", "/islamic.html", "/services.html", "/pets.html", "/chat.html",
-  "/style.css", "/portal.css", "/features.css",
-  "/script.js", "/portal.js", "/features.js", "/pwa.js",
+  "/style.css", "/portal.css", "/features.css", "/chatbot.css",
+  "/script.js", "/portal.js", "/features.js", "/pwa.js", "/chatbot.js",
   "/manifest.json", "/favicon.svg",
   "/icon-192.png", "/icon-512.png", "/icon-maskable-512.png", "/apple-touch-icon.png"
 ];
